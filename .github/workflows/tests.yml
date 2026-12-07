@@ -98,6 +98,8 @@ jobs:
           ./contrib/make_libsecp256k1.sh
           mkdir -p contrib/_saved_secp256k1_build
           cp electrum/libsecp256k1.so.* contrib/_saved_secp256k1_build/
+      - name: Build libyespower
+        run: ./contrib/make_yespower.sh
       - name: Install Qt/QML runtime deps
         run: |
           sudo apt-get update
@@ -169,6 +171,8 @@ jobs:
           ./contrib/make_libsecp256k1.sh
           mkdir -p contrib/_saved_secp256k1_build
           cp electrum/libsecp256k1.so.* contrib/_saved_secp256k1_build/
+      - name: Build libyespower
+        run: ./contrib/make_yespower.sh
       - name: Install Qt/QML runtime deps
         run: |
           sudo apt-get update

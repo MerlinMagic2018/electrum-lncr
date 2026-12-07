@@ -33,6 +33,7 @@ from . import constants
 from .util import bfh, with_lock
 from .logging import Logger
 from .mwebd import scrypt
+from .yespower import yespower_ltcncg
 
 if TYPE_CHECKING:
     from .simple_config import SimpleConfig
@@ -93,8 +94,23 @@ def hash_raw_header(header: bytes) -> str:
     return hash_encode(sha256d(header))
 
 
+# LNCR proof-of-work (see LightningCash-R src/validation.cpp):
+# - blocks at height >= 10 use yespowerLTNCG (nYesPowerFork = 10);
+# - blocks 0-9 use scrypt (legacy);
+# - Hive-mined blocks have nonce == 192 (hiveNonceMarker) and carry no
+#   proof of work, so their PoW check is skipped, like the node does.
+YESPOWER_FORK_HEIGHT = 10
+HIVE_NONCE_MARKER = 192
+
+
 def pow_hash_header(header: dict) -> str:
-    return scrypt(serialize_header(header))[::-1].hex()
+    if header.get('nonce') == HIVE_NONCE_MARKER:
+        # Hive-mined block: no proof of work to check.
+        return '00' * 32
+    raw_header = serialize_header(header)
+    if header.get('block_height', 0) >= YESPOWER_FORK_HEIGHT:
+        return yespower_ltcncg(raw_header)[::-1].hex()
+    return scrypt(raw_header)[::-1].hex()
 
 
 # block hash -> chain work; up to and including that block

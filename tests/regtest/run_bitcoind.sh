@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
+# Start a Bitcoin Core regtest daemon for the regtest tests.
+# The workflow installs Bitcoin Core (bitcoind/bitcoin-cli); the scripts
+# used to call litecoind/litecoin-cli, which are not installed.
+# The RPC port here (18554) must match the one used by
+# tests/regtest/regtest.sh and by tests/regtest/run_electrumx.sh
+# (DAEMON_URL).
 export HOME=~
 set -eux pipefail
-mkdir -p ~/.litecoin
-cat > ~/.litecoin/litecoin.conf <<EOF
+mkdir -p ~/.bitcoin
+cat > ~/.bitcoin/bitcoin.conf <<EOF
 regtest=1
 txindex=1
-txospenderindex=1
 printtoconsole=1
 rpcuser=doggman
 rpcpassword=donkey
@@ -15,12 +20,12 @@ zmqpubrawtx=tcp://127.0.0.1:29333
 fallbackfee=0.0002
 [regtest]
 rpcbind=0.0.0.0
-rpcport=19554
+rpcport=18554
 EOF
-rm -rf ~/.litecoin/regtest
-litecoind -regtest &
+rm -rf ~/.bitcoin/regtest
+bitcoind -regtest -daemon
 sleep 6
-litecoin-cli createwallet test_wallet
-addr=$(litecoin-cli getnewaddress)
-litecoin-cli generatetoaddress 150 $addr
-tail -f ~/.litecoin/regtest/debug.log
+bitcoin-cli -regtest createwallet test_wallet
+addr=$(bitcoin-cli -regtest getnewaddress)
+bitcoin-cli -regtest generatetoaddress 150 $addr
+tail -f ~/.bitcoin/regtest/debug.log

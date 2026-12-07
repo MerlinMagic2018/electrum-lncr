@@ -426,14 +426,19 @@ class TestBlockchain(ElectrumTestCase):
 
 class TestVerifyHeader(ElectrumTestCase):
 
-    # Data for Litecoin block header #100.
-    valid_header = "01000000fb040b4b30f4f0d90b5d4819f566a156669565f73998fb37cf072c4ec5daac08fd5a56f1650756fec9f1a587f9f69e5298723bf4e296aff71670b7d471f1a31e9e55964ef0ff0f1e27010000"
-    target = Blockchain.bits_to_target(0x1e0ffff0)
-    prev_hash = "08acdac54e2c07cf37fb9839f765956656a166f519485d0bd9f0f4304b0b04fb"
+    # Data for LightningCash-Reborn block header #9427130 (real mainnet
+    # block, mined by proof of work with yespowerLTNCG; see the LNCR
+    # explorer at explorer.lightningcash-reborn.online).
+    # Its yespowerLTNCG hash is
+    # 00012fdeac3e081133f5f3808590f4b571999afc98980b57f77fa99d697ab3d1,
+    # which is below the target from bits 0x1f031bf2.
+    valid_header = "00000020c1a25f67049a405deaa684a79f78a20d4bf73bb4c9e45a4855747c064f7472ffa6d2873fee6e7fdc76a59338f5f4d578bd81faaeb3e821708dc8de1b4bae0cb6b5ed166bf21b031fa9020000"
+    target = Blockchain.bits_to_target(0x1f031bf2)
+    prev_hash = "ff72744f067c7455485ae4c9b43bf74b0da2789fa784a6ea5d409a04675fa2c1"
 
     def setUp(self):
         super().setUp()
-        self.header = deserialize_header(bfh(self.valid_header), 100)
+        self.header = deserialize_header(bfh(self.valid_header), 9427130)
 
     def test_valid_header(self):
         Blockchain.verify_header(self.header, self.prev_hash, self.target)
@@ -456,3 +461,27 @@ class TestVerifyHeader(ElectrumTestCase):
         with self.assertRaises(InvalidHeader):
             self.header["nonce"] = 42
             Blockchain.verify_header(self.header, self.prev_hash, self.target)
+
+
+class TestPowHashHeader(ElectrumTestCase):
+
+    def test_yespower_ltcncg_real_block(self):
+        # LNCR block #9427130 (see TestVerifyHeader above): yespowerLTNCG
+        # hash of its header, in display order.
+        from electrum.blockchain import pow_hash_header
+        header = deserialize_header(
+            bfh("00000020c1a25f67049a405deaa684a79f78a20d4bf73bb4c9e45a4855747c064f7472ffa6d2873fee6e7fdc76a59338f5f4d578bd81faaeb3e821708dc8de1b4bae0cb6b5ed166bf21b031fa9020000"),
+            9427130)
+        self.assertEqual(pow_hash_header(header),
+                         "00012fdeac3e081133f5f3808590f4b571999afc98980b57f77fa99d697ab3d1")
+
+    def test_hive_block_skips_pow(self):
+        # A Hive-mined block (nonce == 192, the hiveNonceMarker) carries
+        # no proof of work: pow_hash_header returns zeros so the PoW
+        # check in verify_header passes, like the LNCR node does.
+        from electrum.blockchain import pow_hash_header
+        header = deserialize_header(
+            bfh("00000020c1a25f67049a405deaa684a79f78a20d4bf73bb4c9e45a4855747c064f7472ffa6d2873fee6e7fdc76a59338f5f4d578bd81faaeb3e821708dc8de1b4bae0cb6b5ed166bf21b031fc000000"),
+            9427131)
+        self.assertEqual(header["nonce"], 192)
+        self.assertEqual(pow_hash_header(header), "00" * 32)
