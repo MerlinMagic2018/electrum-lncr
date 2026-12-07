@@ -46,7 +46,7 @@ class TestTimelockRecovery(ElectrumTestCase):
 
         context = TimelockRecoveryContext(wallet)
         alert_address = context.get_alert_address()
-        self.assertEqual(alert_address, 'tb1qchyc02y9mv4xths4je9puc4yzuxt8rfm26ef07')
+        self.assertEqual(alert_address, 'tltc1qchyc02y9mv4xths4je9puc4yzuxt8rfmnjmhlh')
 
     async def test_get_cancellation_address(self):
         wallet = self._create_default_wallet()
@@ -54,7 +54,7 @@ class TestTimelockRecovery(ElectrumTestCase):
         context = TimelockRecoveryContext(wallet)
         context.get_alert_address()
         cancellation_address = context.get_cancellation_address()
-        self.assertEqual(cancellation_address, 'tb1q6k5h4cz6ra8nzhg90xm9wldvadgh0fpttfthcg')
+        self.assertEqual(cancellation_address, 'tltc1q6k5h4cz6ra8nzhg90xm9wldvadgh0fptjpffgp')
 
     async def test_make_unsigned_alert_tx(self):
         wallet = self._create_default_wallet()
@@ -74,7 +74,7 @@ class TestTimelockRecovery(ElectrumTestCase):
         alert_tx_outputs = [(tx_output.address, tx_output.value) for tx_output in alert_tx.outputs()]
         self.assertEqual(alert_tx_outputs, [
             ('tltc1q4s8z6g5jqzllkgt8a4har94wl8tg0k9m77w2jy', 600),
-            ('tb1qchyc02y9mv4xths4je9puc4yzuxt8rfm26ef07', 743065),
+            ('tltc1qchyc02y9mv4xths4je9puc4yzuxt8rfmnjmhlh', 743065),
         ])
         self.assertEqual(alert_tx.txid(), '01c227f136c4490ec7cb0fe2ba5e44c436f58906b7fc29a83cb865d7e3bfaa60')
 
@@ -119,7 +119,7 @@ class TestTimelockRecovery(ElectrumTestCase):
         self.assertEqual(cancellation_tx.inputs()[0].nsequence, 0xfffffffd)
         cancellation_tx_outputs = [(tx_output.address, tx_output.value) for tx_output in cancellation_tx.outputs()]
         self.assertEqual(cancellation_tx_outputs, [
-            ('tb1q6k5h4cz6ra8nzhg90xm9wldvadgh0fpttfthcg', 737065),
+            ('tltc1q6k5h4cz6ra8nzhg90xm9wldvadgh0fptjpffgp', 737065),
         ])
 
     def test_checksum_non_ascii(self):
