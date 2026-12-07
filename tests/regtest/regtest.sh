@@ -512,9 +512,9 @@ if [[ $1 == "extract_preimage" ]]; then
     wait_until_preimage bob $rhash2
     while screen -ls | grep -q _payment; do sleep 1; done  # wait until lnpay return before checking logs
     # check both "lnpay" commands succeeded
-    success=$(cat /tmp/alice/screen1.log | jq -r ".success")
+    success=$(grep '^{' /tmp/alice/screen1.log | tail -n 1 | jq -r ".success")
     if [[ "$success" != "true" ]]; then echo "alice payment failed"; exit 1; fi
-    success=$(cat /tmp/bob/screen2.log | jq -r ".success")
+    success=$(grep '^{' /tmp/bob/screen2.log | tail -n 1 | jq -r ".success")
     if [[ "$success" != "true" ]]; then echo "bob payment failed"; exit 1; fi
     cat /tmp/alice/screen1.log
     cat /tmp/bob/screen2.log
