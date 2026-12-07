@@ -94,7 +94,7 @@ def bech32_decode(bech: str, *, ignore_long_length=False, with_checksum=True) ->
     if bech_lower != bech and bech.upper() != bech:
         return INVALID_BECH32
     pos = bech.rfind('1')
-    if pos < 1 or pos + 7 > len(bech) or (not ignore_long_length and len(bech) > 130):
+    if pos < 1 or pos > 83 or pos + 7 > len(bech) or (not ignore_long_length and len(bech) > 130):
         return INVALID_BECH32
     # check that HRP only consists of sane ASCII chars
     if any(ord(x) < 33 or ord(x) > 126 for x in bech[:pos+1]):

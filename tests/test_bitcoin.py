@@ -208,10 +208,10 @@ class Test_bitcoin(ElectrumTestCase):
         msg2 = b'Electrum'
 
         sig1 = self.sign_message_with_wif_privkey(
-            'T7J3unHmmx9S8e8Zdi9r98A7wTW386HkxvMbUKEMsAY9JRWfbSe6', msg1)  # compressed pubkey
+            'aD8KMXaxBL82uUmSBM6iMUhVtK9MCBJen8FrL7ruS8iJpK3q6C5X', msg1)  # compressed pubkey
         addr1 = 'CMA82hEHefWHuuFVYyz33XwYpGudBj6J85'
         sig2 = self.sign_message_with_wif_privkey(
-            '6uGWYKbyKLBMa1ysfq9rMANcbtYKY49vrawvaH3rBXooApLq6t2', msg2)  # uncompressed pubkey
+            '8WaF1T9WDkeE3PsjBewp8Z9nZN6njrbxdGM6HU4stz8QrbSR464', msg2)  # uncompressed pubkey
         addr2 = 'CXrB4VtCMG8JsEeQ4pDWbyALZbodaunniJ'
 
         sig1_b64 = base64.b64encode(sig1)
@@ -229,8 +229,8 @@ class Test_bitcoin(ElectrumTestCase):
     def test_signmessage_low_s(self):
         """`$ bitcoin-cli verifymessage` does NOT enforce the low-S rule for ecdsa sigs. This tests we do the same."""
         addr = "CMA82hEHefWHuuFVYyz33XwYpGudBj6J85"
-        sig_low_s = b'Hzsu0U/THAsPz/MSuXGBKSULz2dTfmrg1NsAhFp+wH5aKfmX4Db7ExLGa7FGn0m6Mf43KsbEOWpvUUUBTM3Uusw='
-        sig_high_s = b'IDsu0U/THAsPz/MSuXGBKSULz2dTfmrg1NsAhFp+wH5a1gZoH8kE7O05lE65YLZFzLx3sh/rDzXMbo1dQAJhhnU='
+        sig_low_s = b'IHGAMaPxjrn3CD19S7J5KAq4xF6mdLznsSL8SrqhNwficUHlK5wSth6/JiZ/pEyo92nkUoA+kL9VJpjLnKJKTmM='
+        sig_high_s = b'H3GAMaPxjrn3CD19S7J5KAq4xF6mdLznsSL8SrqhNwfijr4a1GPtSeFA2dmAW7NXB1DKimZwt+DmmTmS8C3r8t4='
         msg = b'Chancellor on brink of second bailout for banks'
         self.assertTrue(bitcoin.verify_usermessage_with_address(address=addr, sig65=base64.b64decode(sig_low_s), message=msg))
         self.assertTrue(bitcoin.verify_usermessage_with_address(address=addr, sig65=base64.b64decode(sig_high_s), message=msg))
@@ -238,13 +238,13 @@ class Test_bitcoin(ElectrumTestCase):
     def test_signmessage_segwit_witness_v0_address(self):
         msg = b'Electrum'
         # p2wpkh-p2sh
-        sig1 = self.sign_message_with_wif_privkey("p2wpkh-p2sh:T7Swnz5d7C5eczM5TPkFSPuBdCJDiTZK2MCkjU5ZZTU8u4z4cHWn", msg)
+        sig1 = self.sign_message_with_wif_privkey("p2wpkh-p2sh:aDHDEjNoWa4FPpyx12h7ekSZa3wXnYaCqZ71bGi78ReJQxV6QWZ9", msg)
         addr1 = "MKkwVip3KDUb2WFJqr8bGebGPHNAXwGG1f"
         self.assertEqual(base64.b64encode(sig1), b'H3nh1AqVvauwclOAPs2serBtro9Iei1Q7vZZfmivo6ioQ6EzNYq5No90CU5RXM17d05eO+bXd0p/r/Sl5fPz390=')
         self.assertTrue(bitcoin.verify_usermessage_with_address(addr1, sig1, msg))
         self.assertFalse(bitcoin.verify_usermessage_with_address(addr1, sig1, b'heyheyhey'))
         # p2wpkh
-        sig2 = self.sign_message_with_wif_privkey("p2wpkh:T7Swnz5d7C5eczM5TPkFSPuBdCJDiTZK2MCkjU5ZZTU8u4z4cHWn", msg)
+        sig2 = self.sign_message_with_wif_privkey("p2wpkh:aDHDEjNoWa4FPpyx12h7ekSZa3wXnYaCqZ71bGi78ReJQxV6QWZ9", msg)
         addr2 = "lncr1qq2tmmcngng78nllq2pvrkchcdukemtj5ahnddn"
         self.assertEqual(base64.b64encode(sig2), b'H3nh1AqVvauwclOAPs2serBtro9Iei1Q7vZZfmivo6ioQ6EzNYq5No90CU5RXM17d05eO+bXd0p/r/Sl5fPz390=')
         self.assertTrue(bitcoin.verify_usermessage_with_address(addr2, sig2, msg))
