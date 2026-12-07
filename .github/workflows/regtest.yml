@@ -113,3 +113,7 @@ jobs:
           tail -200 /tmp/bitcoind.log || true
           echo "--- electrumx log ---"
           tail -200 /tmp/electrumx.log || true
+          echo "--- alice daemon log ---"
+          tail -300 /tmp/alice/regtest/logs/electrum_log_*.log 2>/dev/null || tail -300 /tmp/alice/logs/electrum_log_*.log 2>/dev/null || true
+          echo "--- bob daemon log ---"
+          tail -300 /tmp/bob/regtest/logs/electrum_log_*.log 2>/dev/null || tail -300 /tmp/bob/logs/electrum_log_*.log 2>/dev/null || true
