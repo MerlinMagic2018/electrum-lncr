@@ -47,6 +47,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${{ github.ref_name }}" contrib/build-wine/dist/* \
-            --title "Electrum-LNCR 1.0.0" \
-            --notes "First Windows release of Electrum-LNCR 1.0.0, the Windows wallet for LightningCash-Reborn (LNCR). It connects to the ElectrumX server at lightningcash-reborn.online:50001."
+          gh release create "${{ github.ref_name }}" contrib/build-wine/dist/*.exe \
+            --title "Electrum-LNCR ${{ github.ref_name }}" \
+            --notes "Windows release of Electrum-LNCR ${{ github.ref_name }}, the Windows wallet for LightningCash-Reborn (LNCR). It connects to the ElectrumX server at lightningcash-reborn.online:50001."
