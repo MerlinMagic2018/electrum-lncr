@@ -11,6 +11,9 @@ mkdir -p ~/.bitcoin
 cat > ~/.bitcoin/bitcoin.conf <<EOF
 regtest=1
 txindex=1
+# ElectrumX (spesmilo, pinned by regtest.yml) requires Bitcoin Core >= 31
+# with txospenderindex=1; the workflow fetches the latest Core (32.1).
+txospenderindex=1
 printtoconsole=1
 rpcuser=doggman
 rpcpassword=donkey

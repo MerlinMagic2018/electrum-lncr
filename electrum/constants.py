@@ -226,9 +226,15 @@ class BitcoinTestnet4(BitcoinTestnet):
 class BitcoinRegtest(BitcoinTestnet):
 
     NET_NAME = "regtest"
-    SEGWIT_HRP = "rltc"
+    # The regtest workflow runs a Bitcoin Core regtest chain (bitcoind),
+    # not a Litecoin Core one, so the regtest network uses Bitcoin's
+    # regtest parameters: bitcoind rejects the old "rltc" addresses and
+    # header sync expects the Bitcoin regtest genesis.
+    WIF_PREFIX = 0xef
+    ADDRTYPE_P2SH = 196
+    SEGWIT_HRP = "bcrt"
     BOLT11_HRP = SEGWIT_HRP
-    GENESIS = "530827f38f93b43ed12af0b3ad25a288dc02ed74d6d7857862df51fc56c416f9"
+    GENESIS = "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206"
     LN_DNS_SEEDS = []
 
 
