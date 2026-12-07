@@ -58,7 +58,7 @@ def create_fallback_node_list(fallback_nodes_dict: dict[str, dict]) -> List[LNPe
 
 GIT_REPO_URL = "https://github.com/MerlinMagic2018/electrum-ltc"
 GIT_REPO_ISSUES_URL = "https://github.com/MerlinMagic2018/electrum-ltc/issues"
-RELEASE_NOTES_URL = "https://raw.githubusercontent.com/MerlinMagic2018/electrum-ltc/refs/heads/mweb/RELEASE-NOTES"
+RELEASE_NOTES_URL = "https://raw.githubusercontent.com/MerlinMagic2018/electrum-ltc/refs/heads/lncr/RELEASE-NOTES"
 BIP39_WALLET_FORMATS = read_json('bip39_wallet_formats.json')
 
 

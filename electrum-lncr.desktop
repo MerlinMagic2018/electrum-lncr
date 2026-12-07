@@ -1,24 +1,24 @@
 # If you want Electrum to appear in a Linux app launcher ("start menu"), install this by doing:
-# sudo desktop-file-install electrum-ltc.desktop
+# sudo desktop-file-install electrum-lncr.desktop
 # Note: This assumes $HOME/.local/bin is in your $PATH
 
 [Desktop Entry]
-Comment=Lightweight Litecoin Client
-Exec=electrum-ltc %u
-GenericName[en_US]=Litecoin Wallet
-GenericName=Litecoin Wallet
-Icon=electrum-ltc
-Name[en_US]=Electrum Litecoin Wallet
-Name=Electrum Litecoin Wallet
+Comment=Lightweight LightningCash-Reborn Client
+Exec=electrum-lncr %u
+GenericName[en_US]=LightningCash-Reborn Wallet
+GenericName=LightningCash-Reborn Wallet
+Icon=electrum-lncr
+Name[en_US]=Electrum LightningCash-Reborn Wallet
+Name=Electrum LightningCash-Reborn Wallet
 Categories=Finance;Network;
 StartupNotify=true
-StartupWMClass=electrum-ltc
+StartupWMClass=electrum-lncr
 Terminal=false
 Type=Application
 MimeType=x-scheme-handler/litecoin;x-scheme-handler/lightningltc;x-scheme-handler/lnltcurlp;x-scheme-handler/lnltcurlw;
 Actions=Testnet;
-Keywords=crypto;currency;LTC
+Keywords=crypto;currency;LNCR
 
 [Desktop Action Testnet]
-Exec=electrum-ltc --testnet %u
+Exec=electrum-lncr --testnet %u
 Name=Testnet mode

@@ -35,8 +35,8 @@ for f in $(ls *.exe); do
         -h sha256 \
         -certs "$CERT_FILE" \
         -key "$KEY_FILE" \
-        -n "Electrum-LTC" \
-        -i "https://ltc-electrum.github.io/" \
+        -n "Electrum-LNCR" \
+        -i "https://github.com/MerlinMagic2018/electrum-ltc" \
         -t "http://timestamp.digicert.com/" \
         -in "$f" \
         -out "../signed/$f"

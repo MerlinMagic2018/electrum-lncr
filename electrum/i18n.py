@@ -99,7 +99,7 @@ def _ensure_translation_keeps_format_string_syntax_similar(translator):
 @_ensure_translation_keeps_format_string_syntax_similar
 def _(msg: str, *, context=None) -> str:
     dic = [('BTC', 'LTC'), ('Bitcoin', 'Litecoin'), ('bitcoin', 'litecoin'),
-           ('比特币', '莱特币'), ('Electrum', 'Electrum-LTC')]
+           ('比特币', '莱特币'), ('Electrum', 'Electrum-LNCR')]
     if msg == "":
         return ""  # empty string must not be translated. see #7158
     # litecoin: replace bitcoin strings w/ litecoin strings

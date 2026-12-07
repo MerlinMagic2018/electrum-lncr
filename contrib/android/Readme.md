@@ -71,7 +71,7 @@ in such a case, worth a try clearing it.
 ### How do I deploy on connected phone for quick testing?
 Assuming `adb` is installed:
 ```
-$ adb -d install -r dist/Electrum-LTC-*-arm64-v8a-debug.apk
+$ adb -d install -r dist/Electrum-LNCR-*-arm64-v8a-debug.apk
 $ adb shell monkey -p com.litecoin.electrum 1
 ```
 Note `adb install` can take a `--user {userId}` option to install the app for a specific profile.
@@ -81,9 +81,9 @@ Without that, the default is to install to *all* profiles.
 ### How do I get an interactive shell inside docker?
 ```
 $ docker run -it --rm \
-    -v $PWD:/home/user/wspace/electrum-ltc \
+    -v $PWD:/home/user/wspace/electrum-lncr \
     -v $PWD/.buildozer/.gradle:/home/user/.gradle \
-    --workdir /home/user/wspace/electrum-ltc \
+    --workdir /home/user/wspace/electrum-lncr \
     electrum-android-builder-img
 ```
 
@@ -109,7 +109,7 @@ Install requirements:
 python3 -m pip install ".[qml_gui]"
 ```
 
-Run electrum with the `-g` switch: `electrum-ltc -g qml`
+Run electrum with the `-g` switch: `electrum-lncr -g qml`
 
 Notes:
 

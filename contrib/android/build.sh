@@ -53,7 +53,7 @@ docker build \
 if [ ! -z "$ELECBUILD_COMMIT" ] ; then
     info "ELECBUILD_COMMIT=$ELECBUILD_COMMIT. doing fresh clone and git checkout."
     FRESH_CLONE_BASE=${FRESH_CLONE_BASE:-"/var/tmp/electrum_build/android"}
-    FRESH_CLONE="$FRESH_CLONE_BASE/electrum-ltc"
+    FRESH_CLONE="$FRESH_CLONE_BASE/electrum-lncr"
     rm -rf "$FRESH_CLONE" 2>/dev/null || (
         info "we need sudo to rm prev FRESH_CLONE." &&
         sudo chown "$(id -u)" "$FRESH_CLONE_BASE" &&
@@ -97,10 +97,10 @@ if [ ! -z "$ELECBUILD_COMMIT" ] ; then  # fresh clone (reproducible build)
 fi
 docker run --rm \
     --name electrum-android-builder-cont \
-    -v "$PROJECT_ROOT_OR_FRESHCLONE_ROOT":/home/user/wspace/electrum-ltc \
+    -v "$PROJECT_ROOT_OR_FRESHCLONE_ROOT":/home/user/wspace/electrum-lncr \
     -v "$PROJECT_ROOT_OR_FRESHCLONE_ROOT"/.buildozer/.gradle:/home/user/.gradle \
     $DOCKER_RUN_FLAGS \
-    --workdir /home/user/wspace/electrum-ltc \
+    --workdir /home/user/wspace/electrum-lncr \
     electrum-android-builder-img \
     ./contrib/android/make_apk.sh "$@"
 
