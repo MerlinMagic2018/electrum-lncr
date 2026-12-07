@@ -50,3 +50,33 @@ jobs:
           gh release create "${{ github.ref_name }}" contrib/build-wine/dist/*.exe \
             --title "Electrum-LNCR ${{ github.ref_name }}" \
             --notes "Windows release of Electrum-LNCR ${{ github.ref_name }}, the Windows wallet for LightningCash-Reborn (LNCR). It connects to the ElectrumX server at lightningcash-reborn.online:50001."
+
+  linux:
+    name: "release: Linux (AppImage)"
+    needs: [windows]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
+        with:
+          fetch-depth: 0    # for git describe / version detection
+
+      - name: Cache AppImage build
+        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+        with:
+          path: contrib/build-linux/appimage/.cache
+          key: appimage-${{ hashFiles('contrib/make_libsecp256k1.sh', 'contrib/make_mwebd.sh', 'contrib/make_zxing.sh', 'contrib/make_libyespower.sh', 'contrib/build-linux/appimage/**') }}
+
+      - name: Build Linux AppImage
+        run: ./contrib/build-linux/appimage/build.sh
+
+      - name: List output
+        run: ls -lah dist/
+
+      - name: Upload AppImage to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.ref_name }}" dist/*.AppImage --clobber
