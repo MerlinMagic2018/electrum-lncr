@@ -1,22 +1,41 @@
-# yespower (vendored C sources)
+# yespower C sources (vendored)
 
-Reference implementation of the yespower proof-of-work hash function,
-used by LightningCash-Reborn (LNCR) for block proof-of-work
-(yespowerLTNCG parameters: version YESPOWER_1_0, N=2048, r=32,
-pers="LTNCGYES").
+Reference implementation of yespower 1.0.1 by Openwall
+(https://www.openwall.com/yespower/), as used by the LightningCash-Reborn
+node (MerlinMagic2018/LightningCash-R, `src/yespower/`).
 
-Files copied verbatim from the LNCR node repository
-(MerlinMagic2018/LightningCash-R, `src/yespower/`), which itself vendors
-the reference implementation written by Alexander Peslyak (Solar Designer),
-based on Colin Percival's scrypt. BSD licensed; see the license header in
-each file.
+Files (license headers preserved in each file; BSD-style license,
+copyright Colin Percival and Alexander Peslyak):
 
-Only the portable reference implementation is used (`yespower-ref.c`).
-The optimized version (`yespower-opt.c`) is intentionally not vendored:
-it needs runtime CPU feature detection and is harder to build portably.
+- `yespower.h`, `yespower-ref.c` - yespower 1.0 reference implementation
+  (`yespower_tls()` is the entry point used here).
+- `sha256.c`, `sha256.h` - SHA-256 (needed by yespower).
+- `sysendian.h`, `insecure_memzero.h` - small helpers.
 
-Build with `contrib/make_yespower.sh`, which produces a shared library
-(`libyespower.so.0` on Linux, `libyespower-0.dll` on Windows,
-`libyespower.0.dylib` on macOS) next to the `electrum` package.
-`electrum/yespower.py` loads it with ctypes and exposes
-`yespower_ltcncg()`.
+Only the reference implementation is vendored (`yespower-ref.c`), not the
+optimized one (`yespower-opt.c`), to keep the build to a single portable
+C file with no platform detection.
+
+## Parameters used by LightningCash-Reborn (yespowerLTNCG)
+
+From the node (`src/primitives/block.cpp`,
+`CBlockHeader::GetHashYespower()`):
+
+- version: `YESPOWER_1_0` (10)
+- N: 2048
+- r: 32
+- pers: `"LTNCGYES"` (8 bytes)
+- input: the serialized 80-byte block header
+- output: 32 bytes
+
+See `electrum/yespower.py` for the Python bindings.
+
+## Build
+
+    ./contrib/make_libyespower.sh
+
+Builds `libyespower.so` (Linux), `libyespower.dll` (Windows, when
+`GCC_TRIPLET_HOST` is a mingw triplet, as set by
+`contrib/build-wine/make_win.sh`) or `libyespower.dylib` (macOS),
+and places it in `DLL_TARGET_DIR` when set, otherwise in `electrum/`
+(the library files there are gitignored).

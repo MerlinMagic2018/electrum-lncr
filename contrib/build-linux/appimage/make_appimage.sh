@@ -106,12 +106,12 @@ fi
 cp -f "$DLL_TARGET_DIR/libmwebd.so.0" "$APPDIR/usr/lib/" || fail "Could not copy mwebd to its destination"
 
 
-if [ -f "$DLL_TARGET_DIR/libyespower.so.0" ]; then
+if [ -f "$DLL_TARGET_DIR/libyespower.so" ]; then
     info "libyespower already built, skipping"
 else
-    "$CONTRIB"/make_yespower.sh || fail "Could not build libyespower"
+    "$CONTRIB"/make_libyespower.sh || fail "Could not build libyespower"
 fi
-cp -f "$DLL_TARGET_DIR/libyespower.so.0" "$APPDIR/usr/lib/" || fail "Could not copy libyespower to its destination"
+cp -f "$DLL_TARGET_DIR/libyespower.so" "$APPDIR/usr/lib/" || fail "Could not copy libyespower to its destination"
 
 
 appdir_python() {

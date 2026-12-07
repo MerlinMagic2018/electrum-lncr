@@ -20,6 +20,7 @@
 # ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 # CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+import hashlib
 import os
 import threading
 import time
@@ -32,8 +33,7 @@ from .crypto import sha256d
 from . import constants
 from .util import bfh, with_lock
 from .logging import Logger
-from .mwebd import scrypt
-from .yespower import yespower_ltcncg
+from .yespower import yespower_ltncg_hash
 
 if TYPE_CHECKING:
     from .simple_config import SimpleConfig
@@ -42,8 +42,28 @@ if TYPE_CHECKING:
 HEADER_SIZE = 80  # bytes
 CHUNK_SIZE = 2016  # num headers in a difficulty retarget period
 
-# see https://github.com/litecoin-project/litecoin/blob/0.21/src/chainparams.cpp#L78
-MAX_TARGET = 0x00000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffff  # compact: 0x1e0ffff0
+# LNCR: pow limit for the scrypt era (height < YESPOWER_FORK_HEIGHT).
+# See LightningCash-R src/chainparams.cpp: consensus.powLimit
+# (the literal there has 65 hex digits; uint256 keeps the low 64 digits,
+# giving 2**240 - 1). NOTE: the Litecoin value (compact 0x1e0ffff0) does NOT
+# apply here -- real LNCR block 5 already has target 0x1f00ffff, which is
+# above the Litecoin limit but below this one.
+MAX_TARGET = 2 ** 240 - 1
+
+# LNCR: pow limit used from the yespower fork (height >= YESPOWER_FORK_HEIGHT).
+# See LightningCash-R src/chainparams.cpp: consensus.powLimit2.
+# (The literal there has 65 hex digits; uint256 keeps the low 64 digits.)
+MAX_TARGET_YESPOWER = 0x007fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff  # compact: 0x1f7fffff
+
+# Height of the yespower fork: from this height, the proof of work is
+# yespowerLTNCG instead of scrypt, and the pow limit is MAX_TARGET_YESPOWER.
+# See LightningCash-R src/validation.cpp: nYesPowerFork = 10.
+YESPOWER_FORK_HEIGHT = 10
+
+# Hive-mined blocks carry this nonce; they have no proof of work.
+# See LightningCash-R src/chainparams.cpp: consensus.hiveNonceMarker = 192,
+# and src/primitives/block.h: CBlockHeader::IsHiveMined().
+HIVE_NONCE_MARKER = 192
 
 
 class MissingHeader(Exception):
@@ -94,23 +114,19 @@ def hash_raw_header(header: bytes) -> str:
     return hash_encode(sha256d(header))
 
 
-# LNCR proof-of-work (see LightningCash-R src/validation.cpp):
-# - blocks at height >= 10 use yespowerLTNCG (nYesPowerFork = 10);
-# - blocks 0-9 use scrypt (legacy);
-# - Hive-mined blocks have nonce == 192 (hiveNonceMarker) and carry no
-#   proof of work, so their PoW check is skipped, like the node does.
-YESPOWER_FORK_HEIGHT = 10
-HIVE_NONCE_MARKER = 192
-
-
 def pow_hash_header(header: dict) -> str:
-    if header.get('nonce') == HIVE_NONCE_MARKER:
-        # Hive-mined block: no proof of work to check.
-        return '00' * 32
     raw_header = serialize_header(header)
     if header.get('block_height', 0) >= YESPOWER_FORK_HEIGHT:
-        return yespower_ltcncg(raw_header)[::-1].hex()
-    return scrypt(raw_header)[::-1].hex()
+        # yespowerLTNCG (see LightningCash-R src/primitives/block.cpp,
+        # CBlockHeader::GetHashYespower). The bytes are reversed, like for
+        # scrypt below, so the number compared against the target is the
+        # same one the node compares in CheckProofOfWork/2.
+        return yespower_ltncg_hash(raw_header)[::-1].hex()
+    # scrypt_1024_1_1_256, as in LightningCash-R src/primitives/block.cpp,
+    # CBlockHeader::GetPoWHash. hashlib.scrypt (standard library) is used
+    # instead of the mwebd native library, so header verification does not
+    # depend on libmwebd being installed.
+    return hashlib.scrypt(raw_header, salt=raw_header, n=1024, r=1, p=1, dklen=32)[::-1].hex()
 
 
 # block hash -> chain work; up to and including that block
@@ -394,6 +410,15 @@ class Blockchain(Logger):
         bits = cls.target_to_bits(target)
         if bits != header.get('bits'):
             raise InvalidHeader("bits mismatch: %s vs %s" % (bits, header.get('bits')))
+        if header.get('nonce') == HIVE_NONCE_MARKER:
+            # Hive-mined blocks have no proof of work; the node skips the
+            # PoW check for them (LightningCash-R src/validation.cpp,
+            # CheckBlockHeader). The header linkage above is still checked.
+            return
+        height = header.get('block_height', 0)
+        max_target = MAX_TARGET_YESPOWER if height >= YESPOWER_FORK_HEIGHT else MAX_TARGET
+        if target > max_target:
+            raise InvalidHeader(f"target above pow limit: {target} vs {max_target}")
         _pow_hash = pow_hash_header(header)
         pow_hash_as_num = int.from_bytes(bfh(_pow_hash), byteorder='big')
         if pow_hash_as_num > target:
@@ -403,7 +428,6 @@ class Blockchain(Logger):
         num = len(data) // HEADER_SIZE
         start_height = index * CHUNK_SIZE
         prev_hash = self.get_hash(start_height - 1)
-        target = self.get_target(index-1)
         for i in range(num):
             height = start_height + i
             try:
@@ -412,6 +436,11 @@ class Blockchain(Logger):
                 expected_header_hash = None
             raw_header = data[i*HEADER_SIZE : (i+1)*HEADER_SIZE]
             header = deserialize_header(raw_header, index*CHUNK_SIZE + i)
+            # LNCR retargets the difficulty every block (DarkGravityWave),
+            # so there is no per-chunk target to derive; each header carries
+            # its own difficulty, and verify_header checks the proof of work
+            # against it (and the target against the pow limit).
+            target = self.bits_to_target(header.get('bits'))
             self.verify_header(header, prev_hash, target, expected_header_hash)
             prev_hash = hash_header(header)
 
@@ -727,10 +756,9 @@ class Blockchain(Logger):
         if prev_hash != header.get('prev_block_hash'):
             return False
         try:
-            target = self.get_target(height // CHUNK_SIZE - 1)
-        except MissingHeader:
-            return False
-        try:
+            # LNCR retargets the difficulty every block (DarkGravityWave),
+            # so the header carries its own difficulty; see verify_chunk.
+            target = self.bits_to_target(header.get('bits'))
             self.verify_header(header, prev_hash, target)
         except BaseException as e:
             return False

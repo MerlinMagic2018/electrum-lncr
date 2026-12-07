@@ -61,10 +61,10 @@ else
     "$CONTRIB"/make_libusb.sh || fail "Could not build libusb"
 fi
 
-if [ -f "$DLL_TARGET_DIR/libyespower-0.dll" ]; then
+if [ -f "$DLL_TARGET_DIR/libyespower.dll" ]; then
     info "libyespower already built, skipping"
 else
-    "$CONTRIB"/make_yespower.sh || fail "Could not build libyespower"
+    "$CONTRIB"/make_libyespower.sh || fail "Could not build libyespower"
 fi
 
 "$here/prepare-wine.sh" || fail "prepare-wine failed"

@@ -67,7 +67,7 @@ jobs:
           - python: "3.14"
             debug: true
     env:
-      LD_LIBRARY_PATH: contrib/_saved_secp256k1_build/
+      LD_LIBRARY_PATH: contrib/_saved_secp256k1_build/:contrib/_saved_yespower_build/
       PYTHONASYNCIODEBUG: ${{ matrix.debug && '1' || '' }}
       PYTHONDEVMODE: ${{ matrix.debug && '1' || '' }}
       ELECTRUM_ECC_DONT_COMPILE: "1"
@@ -98,8 +98,18 @@ jobs:
           ./contrib/make_libsecp256k1.sh
           mkdir -p contrib/_saved_secp256k1_build
           cp electrum/libsecp256k1.so.* contrib/_saved_secp256k1_build/
+      - name: Cache libyespower
+        id: cache-libyespower
+        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+        with:
+          path: contrib/_saved_yespower_build
+          key: libyespower-${{ runner.os }}-${{ hashFiles('contrib/make_libyespower.sh', 'contrib/yespower/**') }}
       - name: Build libyespower
-        run: ./contrib/make_yespower.sh
+        if: steps.cache-libyespower.outputs.cache-hit != 'true'
+        run: |
+          ./contrib/make_libyespower.sh
+          mkdir -p contrib/_saved_yespower_build
+          cp electrum/libyespower.so contrib/_saved_yespower_build/
       - name: Install Qt/QML runtime deps
         run: |
           sudo apt-get update
@@ -141,7 +151,7 @@ jobs:
     runs-on: ubuntu-24.04
     needs: [flake8-mandatory]
     env:
-      LD_LIBRARY_PATH: contrib/_saved_secp256k1_build/
+      LD_LIBRARY_PATH: contrib/_saved_secp256k1_build/:contrib/_saved_yespower_build/
       ELECTRUM_ECC_DONT_COMPILE: "1"
     steps:
       - name: Checkout
@@ -171,8 +181,18 @@ jobs:
           ./contrib/make_libsecp256k1.sh
           mkdir -p contrib/_saved_secp256k1_build
           cp electrum/libsecp256k1.so.* contrib/_saved_secp256k1_build/
+      - name: Cache libyespower
+        id: cache-libyespower
+        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
+        with:
+          path: contrib/_saved_yespower_build
+          key: libyespower-${{ runner.os }}-${{ hashFiles('contrib/make_libyespower.sh', 'contrib/yespower/**') }}
       - name: Build libyespower
-        run: ./contrib/make_yespower.sh
+        if: steps.cache-libyespower.outputs.cache-hit != 'true'
+        run: |
+          ./contrib/make_libyespower.sh
+          mkdir -p contrib/_saved_yespower_build
+          cp electrum/libyespower.so contrib/_saved_yespower_build/
       - name: Install Qt/QML runtime deps
         run: |
           sudo apt-get update
