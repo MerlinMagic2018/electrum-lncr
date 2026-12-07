@@ -10,7 +10,7 @@ CONTRIB="$PROJECT_ROOT/contrib"
 CONTRIB_APPIMAGE="$CONTRIB/build-linux/appimage"
 
 # when bumping the runtime commit also check if the `type2-runtime-reproducible-build.patch` still works
-TYPE2_RUNTIME_COMMIT="5e7217b7cfeecee1491c2d251e355c3cf8ba6e4d"
+TYPE2_RUNTIME_COMMIT="fedfad51acc2860b2916a1eef32ba4a500ff31ef"
 TYPE2_RUNTIME_REPO="https://github.com/AppImage/type2-runtime.git"
 
 . "$CONTRIB"/build_tools_util.sh
