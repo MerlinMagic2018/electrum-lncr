@@ -127,8 +127,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(w.txin_type, 'p2pkh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], 'LgbiA75qdajKtdsfEXQQGwfonAQZEEEbjS')
-        self.assertEqual(w.get_change_addresses()[0], 'LdfcFkfXExba64HeRK1c9icSJMr6tMKyfv')
+        self.assertEqual(w.get_receiving_addresses()[0], 'CdqeTw85RyToXy5vk8k2aSE5C5Fh2Vcu6g')
+        self.assertEqual(w.get_change_addresses()[0], 'CauYZahm3ML3jPVuvvMETDAhiGhEeX4EoG')
 
     async def test_electrum_seed_segwit(self):
         seed_words = 'bitter grass shiver impose acquire brush forget axis eager alone wine silver'
@@ -145,8 +145,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(w.txin_type, 'p2wpkh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], 'ltc1q3g5tmkmlvxryhh843v4dz026avatc0zz8xd49e')
-        self.assertEqual(w.get_change_addresses()[0], 'ltc1qdy94n2q5qcp0kg7v9yzwe6wvfkhnvyzjazfzj3')
+        self.assertEqual(w.get_receiving_addresses()[0], 'lncr1q3g5tmkmlvxryhh843v4dz026avatc0zzy3qqf4')
+        self.assertEqual(w.get_change_addresses()[0], 'lncr1qdy94n2q5qcp0kg7v9yzwe6wvfkhnvyzj74yh7a')
 
         self.assertEqual('zprvAabC4ncjU4qVMNbpYZ5G4XqmKJoJN3EA4TVCodaPwyvEatrZpVYmWVHfKwS1fdq2uCdPyCmbjAjQ5FzeqHFSGv9KUmUFptTMAcyKzHiUM6Q',
                          ks.get_lightning_xprv(None))
@@ -166,8 +166,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(w.txin_type, 'p2wpkh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], 'ltc1qx94dutas7ysn2my645cyttujrms5d9p564qe9t')
-        self.assertEqual(w.get_change_addresses()[0], 'ltc1qcywwsy87sdp8vz5rfjh3sxdv6rt95kujfu64lc')
+        self.assertEqual(w.get_receiving_addresses()[0], 'lncr1qx94dutas7ysn2my645cyttujrms5d9p5ezdvf8')
+        self.assertEqual(w.get_change_addresses()[0], 'lncr1qcywwsy87sdp8vz5rfjh3sxdv6rt95kuj2thqn5')
 
         self.assertEqual('zprvAaoTFrze53KLvVYL8yL5H4sxoBFto98dgfTxFxcBepBPaEWStxpsdYqvNGxskGMTgX11bUtPiVj3aCe2jXFkAJQMi9RmksGBgFVwFM85Gir',
                          ks.get_lightning_xprv(None))
@@ -193,8 +193,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
                 w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
                 self.assertEqual(w.txin_type, 'p2pkh')
 
-                self.assertEqual(w.get_receiving_addresses()[0], 'LZXBVPSYn3bfFfibvUm9K8h4BddGhUE4Fe')
-                self.assertEqual(w.get_change_addresses()[0], 'LdeTQ2avMuXcwvpJfMpPwFPgz5F3Fnbsdu')
+                self.assertEqual(w.get_receiving_addresses()[0], 'CWm7oDUnaSL8tzvsS66mcdFKbYUQQpqMH7')
+                self.assertEqual(w.get_change_addresses()[0], 'CatPhrdAAJG6bG2aAyA2EjwxPz6B4LHiZn')
 
     async def test_electrum_seed_2fa_legacy_pre27_25words(self):
         # pre-version-2.7 2fa seed, containing 25 words
@@ -228,8 +228,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_multisig_wallet([ks1, ks2, ks3], '2of3', config=self.config)
         self.assertEqual(w.txin_type, 'p2sh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], '3Bw5jczNModhFAbvfwvUHbdGrC2Lh2qRQp')
-        self.assertEqual(w.get_change_addresses()[0], '3Ke6pKrmtSyyQaMob1ES4pk8siAAkRmst9')
+        self.assertEqual(w.get_receiving_addresses()[0], 'MJ9E3WQLJvV83fspmpup7EsgAtcnabsLi7')
+        self.assertEqual(w.get_change_addresses()[0], 'MRrF8DGjqZqQD5dhgtDmtTzYCQkchV2JYT')
 
     async def test_electrum_seed_2fa_legacy_pre27_24words(self):
         # pre-version-2.7 2fa seed, containing 24 words
@@ -263,8 +263,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_multisig_wallet([ks1, ks2, ks3], '2of3', config=self.config)
         self.assertEqual(w.txin_type, 'p2sh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], '39XK9VBGiK4bqNJYrajfKE8C1ky4gYA5Zy')
-        self.assertEqual(w.get_change_addresses()[0], '3PKtHrjiKdsZ73ULZ4Sf1vDBnrUoAEtLDe')
+        self.assertEqual(w.get_receiving_addresses()[0], 'MFjTTNbEfRv2dsaSxTj18sNbLTZWggpXsi')
+        self.assertEqual(w.get_change_addresses()[0], 'MVY2bk9gGkiyuYkEewRzqZTb7Z5FBZgLTu')
 
     async def test_electrum_seed_2fa_legacy_post27(self):
         # post-version-2.7 2fa seed
@@ -297,8 +297,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_multisig_wallet([ks1, ks2, ks3], '2of3', config=self.config)
         self.assertEqual(w.txin_type, 'p2sh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], '35L8XmCDoEBKeaWRjvmZvoZvhp8BXMMMPV')
-        self.assertEqual(w.get_change_addresses()[0], '3PeZEcumRqHSPNN43hd4yskGEBdzXgY8Cy')
+        self.assertEqual(w.get_receiving_addresses()[0], 'MBYGqecBkM2kT5nKqokukSpL2WidauKrDi')
+        self.assertEqual(w.get_change_addresses()[0], 'MVrhYWKjNx8sBsdx9acQoWzfYtESZAcsCV')
 
     async def test_electrum_seed_2fa_segwit(self):
         seed_words = 'universe topic remind silver february ranch shine worth innocent cattle enhance wise'
@@ -330,8 +330,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_multisig_wallet([ks1, ks2, ks3], '2of3', config=self.config)
         self.assertEqual(w.txin_type, 'p2wsh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], 'bc1qpmufh0zjp5prfsrk2yskcy82sa26srqkd97j0457andc6m0gh5asw7kqd2')
-        self.assertEqual(w.get_change_addresses()[0], 'bc1qd4q50nft7kxm9yglfnpup9ed2ukj3tkxp793y0zya8dc9m39jcwq308dxz')
+        self.assertEqual(w.get_receiving_addresses()[0], 'lncr1qpmufh0zjp5prfsrk2yskcy82sa26srqkd97j0457andc6m0gh5asssr6xh')
+        self.assertEqual(w.get_change_addresses()[0], 'lncr1qd4q50nft7kxm9yglfnpup9ed2ukj3tkxp793y0zya8dc9m39jcwq0pjhdl')
 
     async def test_bip39_seed_bip44_standard(self):
         seed_words = 'treat dwarf wealth gasp brass outside high rent blood crowd make initial'
@@ -348,8 +348,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(w.txin_type, 'p2pkh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], 'LQx4V43sdoTgiRt3TkBncbSBBMijtP3jg3')
-        self.assertEqual(w.get_change_addresses()[0], 'LaV2rhxLkq48nJoTWLp19f4pcnZLtJeLoB')
+        self.assertEqual(w.get_receiving_addresses()[0], 'CNBznt67SCCAMm6JyMXQv5zSbGZsfUg9FQ')
+        self.assertEqual(w.get_change_addresses()[0], 'CXiyAXzaZDncRe1j1x9dT9d62hQUhUmWZy')
 
     async def test_bip39_seed_bip44_standard_passphrase(self):
         seed_words = 'treat dwarf wealth gasp brass outside high rent blood crowd make initial'
@@ -366,8 +366,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(w.txin_type, 'p2pkh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], 'LZM5wF6QG1wGRvWhS2sgnHUT5Bxr9CJYdR')
-        self.assertEqual(w.get_change_addresses()[0], 'LbHMUEAW7eeMKHS4LdJ9MfZmsSiQeoRyng')
+        self.assertEqual(w.get_receiving_addresses()[0], 'CWb2F58e4Qfk5FixweDK5n2iV6oywh4qEr')
+        self.assertEqual(w.get_change_addresses()[0], 'CYXHn4Cjv3NpxceKrEdmfA83HMZYRAfqkw')
 
     async def test_bip39_seed_bip49_p2sh_segwit(self):
         seed_words = 'treat dwarf wealth gasp brass outside high rent blood crowd make initial'
@@ -403,8 +403,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(w.txin_type, 'p2wpkh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], 'ltc1qcr8te4kr609gcawutmrza0j4xv80jy8z4nqduv')
-        self.assertEqual(w.get_change_addresses()[0], 'ltc1q8c6fshw2dlwun7ekn9qwf37cu2rn755u9ym7p0')
+        self.assertEqual(w.get_receiving_addresses()[0], 'lncr1qcr8te4kr609gcawutmrza0j4xv80jy8zkydcsq')
+        self.assertEqual(w.get_change_addresses()[0], 'lncr1q8c6fshw2dlwun7ekn9qwf37cu2rn755uxnktdr')
 
     async def test_electrum_multisig_seed_standard(self):
         seed_words = 'blast uniform dragon fiscal ensure vast young utility dinosaur abandon rookie sure'
@@ -445,8 +445,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_multisig_wallet([ks1, ks2], '2of2', config=self.config)
         self.assertEqual(w.txin_type, 'p2wsh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], 'ltc1qvzezdcv6vs5h45ugkavp896e0nde5c5lg5h0fwe2xyfhnpkxq6gqa9a79a')
-        self.assertEqual(w.get_change_addresses()[0], 'ltc1qxqf840dqswcmu7a8v82fj6ej0msx08flvuy6kngr7axstjcaq6usxndfdg')
+        self.assertEqual(w.get_receiving_addresses()[0], 'lncr1qvzezdcv6vs5h45ugkavp896e0nde5c5lg5h0fwe2xyfhnpkxq6gqq0x559')
+        self.assertEqual(w.get_change_addresses()[0], 'lncr1qxqf840dqswcmu7a8v82fj6ej0msx08flvuy6kngr7axstjcaq6usmekrus')
 
     async def test_bip39_multisig_seed_bip45_standard(self):
         seed_words = 'treat dwarf wealth gasp brass outside high rent blood crowd make initial'
@@ -510,8 +510,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(ks.xprv, 'xprv9s21ZrQH143K3nyWMZVjzGL4KKAE1zahmhTHuV5pdw4eK3o3igC5QywgQG7UTRe6TGBniPDpPFWzXMeMUFbBj8uYsfXGjyMmF54wdNt8QBm')
         self.assertEqual(ks.xpub, 'xpub661MyMwAqRbcGH3yTb2kMQGnsLziRTJZ8vNthsVSCGbdBr8CGDWKxnGAFYgyKTzBtwvPPmfVAWJuFmxRXjSbUTg87wDkWQ5GmzpfUcN9t8Z')
-        self.assertEqual(w.get_receiving_addresses()[0], 'LTtTVhtMvLYJWaoTiWqQ5w2jwnLL6Rra9S')
-        self.assertEqual(w.get_change_addresses()[0], 'LYTUNqss6W2gonLUojLPN6znCrSxkzEmkb')
+        self.assertEqual(w.get_receiving_addresses()[0], 'CR8PoXvbijGn9v1jE8B2PRb1MhBTrUswxK')
+        self.assertEqual(w.get_change_addresses()[0], 'CVhQgfv6ttmAT7YkKLg1fbZ3cmJ6YXhd37')
 
         ks = create_keystore_from_bip32seed(xtype='p2wpkh-p2sh')
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
@@ -524,8 +524,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(ks.xprv, 'zprvAWgYBBk7JR8GkPMk2H4zQSX4fFT7uEZhbvVjUGsbPwpQRFRWDzXCf7FxSg2eTEwwGYRQDLQwJaE6HvsUueRDKcGkcLv7unzjnXCEQVWhrF9')
         self.assertEqual(ks.xpub, 'zpub6jftahH18ngZxsSD8JbzmaToDHHcJhHYy9RLGfHCxHMPJ3kemXqTCuaSHxc9KHJ2iE9ztirc5q212MBYy8Gd4w3KrccbgDiFKSwxFpYKEH6')
-        self.assertEqual(w.get_receiving_addresses()[0], 'ltc1qtuynwzd0d6wptvyqmc6ehkm70zcamxpsncccvf')
-        self.assertEqual(w.get_change_addresses()[0], 'ltc1qjy5zunxh6hjysele86qqywfa437z4xwmm96rkx')
+        self.assertEqual(w.get_receiving_addresses()[0], 'lncr1qtuynwzd0d6wptvyqmc6ehkm70zcamxpss04dq9')
+        self.assertEqual(w.get_change_addresses()[0], 'lncr1qjy5zunxh6hjysele86qqywfa437z4xwmcjhk62')
 
         ks = create_keystore_from_bip32seed(xtype='standard')  # p2sh
         w = WalletIntegrityHelper.create_multisig_wallet([ks], '1of1', config=self.config)
@@ -545,8 +545,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_multisig_wallet([ks], '1of1', config=self.config)
         self.assertEqual(ks.xprv, 'ZprvAhadJRUYsNgeAxX7xwXyEWrsP3VP7bFHvC9QPY98miep3RzQzPuUkE7tFNz81gAqW1VP5vR4BncbR6VFCsaAU6PRSp2XKCTjgFU6zRpk6Xp')
         self.assertEqual(ks.xpub, 'Zpub6vZyhw1ShkEwPSbb4y4ybeobw5KsX3y9HR51BvYkL4BnvEKZXwDjJ2SN6fZcsiWvwhDymJriy3QW9WoKGMRaDR9zh5j15dBFDBDpqjK1ekQ')
-        self.assertEqual(w.get_receiving_addresses()[0], 'ltc1q84x0yrztvcjg88qef4d6978zccxulcmc9y88xcg4ghjdau999x7qaxz66u')
-        self.assertEqual(w.get_change_addresses()[0], 'ltc1q0fj5mra96hhnum80kllklc52zqn6kppt3hyzr49yhr3ecr42z3tsqjxpj4')
+        self.assertEqual(w.get_receiving_addresses()[0], 'lncr1q84x0yrztvcjg88qef4d6978zccxulcmc9y88xcg4ghjdau999x7qqvesty')
+        self.assertEqual(w.get_change_addresses()[0], 'lncr1q0fj5mra96hhnum80kllklc52zqn6kppt3hyzr49yhr3ecr42z3tsacatrd')
 
     async def test_slip39_non_extendable_basic_3of6_bip44_standard(self):
         """
@@ -571,8 +571,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(w.txin_type, 'p2pkh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], 'Lh2iaNnCsFQWCQ64SRm3iWqZ4WoN2FgSqU')
-        self.assertEqual(w.get_change_addresses()[0], 'LVA2D2qhFdULhV3j1XdGvxrw6XCZENgXrf')
+        self.assertEqual(w.get_receiving_addresses()[0], 'CeGetCpSfe8yqjJKx36g21PpUReVs2uziH')
+        self.assertEqual(w.get_change_addresses()[0], 'CSPxWrsw42CpLpFzX8xuETRCWS3h4FGTcK')
 
     async def test_slip39_non_extendable_basic_2of5_bip49_p2sh_segwit(self):
         """
@@ -625,8 +625,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(w.txin_type, 'p2wpkh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], 'ltc1qaggygkqgqjjpt58zrmhvjz5m9dj8mjsh2n99sv')
-        self.assertEqual(w.get_change_addresses()[0], 'ltc1q8l6hcvlczu4mtjcnlwhczw7vdxnvwccpkrtukj')
+        self.assertEqual(w.get_receiving_addresses()[0], 'lncr1qaggygkqgqjjpt58zrmhvjz5m9dj8mjshfygsuq')
+        self.assertEqual(w.get_change_addresses()[0], 'lncr1q8l6hcvlczu4mtjcnlwhczw7vdxnvwccp45xf67')
 
     async def test_slip39_non_extendable_groups_256bit_bip49_p2sh_segwit(self):
         """
@@ -679,8 +679,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(w.txin_type, 'p2pkh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], '1N4hqJRTVqUbwT5WCbbsQSwKRPPPzG1TSo')
-        self.assertEqual(w.get_change_addresses()[0], '1FW3QQzbYRSUoNDDYGWPvSCoom8fBhPC9k')
+        self.assertEqual(w.get_receiving_addresses()[0], 'CdXbQLmXNtT8qayvtLvnyxZM3Wbou3ZEdB')
+        self.assertEqual(w.get_change_addresses()[0], 'CWxvyTLfRUR1hW7eE1qKVwpqRtM5AmjEvM')
 
     async def test_slip39_extendable_basic_2of5_bip49_p2sh_segwit(self):
         """
@@ -704,8 +704,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(w.txin_type, 'p2wpkh-p2sh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], '38diDMcH7japAtpJjVKviBroQfTdvgpdqX')
-        self.assertEqual(w.get_change_addresses()[0], '36Hd2PnEvJpN9pUdhpZWh3aQccbRp46FVc')
+        self.assertEqual(w.get_receiving_addresses()[0], 'MEqrXF2F4rSEyQ6CqNKGXq7CjN45w8gvqi')
+        self.assertEqual(w.get_change_addresses()[0], 'MCVmLHCCsRfnxKkXohYrWgpowKBsqEuw3k')
 
     async def test_slip39_extendable_groups_128bit_bip84_native_segwit(self):
         """
@@ -733,8 +733,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(w.txin_type, 'p2wpkh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], 'bc1qs2svwhfz47qv9qju2waa6prxzv5f522fc4p06t')
-        self.assertEqual(w.get_change_addresses()[0], 'bc1qmjq5nenac3vjwltldk5qsq4yd8mttw2dpkmx06')
+        self.assertEqual(w.get_receiving_addresses()[0], 'lncr1qs2svwhfz47qv9qju2waa6prxzv5f522fl7k7wh')
+        self.assertEqual(w.get_change_addresses()[0], 'lncr1qmjq5nenac3vjwltldk5qsq4yd8mttw2dxavhmx')
 
     async def test_slip39_extendable_groups_256bit_bip49_p2sh_segwit(self):
         """
@@ -760,8 +760,8 @@ class TestWalletKeystoreAddressIntegrityForMainnet(ElectrumTestCase):
         w = WalletIntegrityHelper.create_standard_wallet(ks, config=self.config)
         self.assertEqual(w.txin_type, 'p2wpkh-p2sh')
 
-        self.assertEqual(w.get_receiving_addresses()[0], '3JDN4wF5BphZqcJFFYuDA7N1apzfPYyJLG')
-        self.assertEqual(w.get_change_addresses()[0], '3J8zNvhJndqzBcuPuarzUn1kWs9N4ZY7HS')
+        self.assertEqual(w.get_receiving_addresses()[0], 'MQRWNpf38wYze7a9MRtYykcQuXb7U6LH87')
+        self.assertEqual(w.get_change_addresses()[0], 'MQM8gp7GjkhQz8BJ1TrLJRG9qZjp1MDzTf')
 
 class TestWalletKeystoreAddressIntegrityForTestnet(ElectrumTestCase):
     TESTNET = True
@@ -2019,7 +2019,7 @@ class TestWalletSending(ElectrumTestCase):
 
         # create new tx (output should be batched with existing!)
         # no new input will be needed. just a new output, and change decreased.
-        outputs = [PartialTxOutput.from_address_and_value('tb1qy6xmdj96v5dzt3j08hgc05yk3kltqsnmw4r6ry', 2_500_000)]
+        outputs = [PartialTxOutput.from_address_and_value('tltc1qy6xmdj96v5dzt3j08hgc05yk3kltqsnmhapynd', 2_500_000)]
         coins = wallet.get_spendable_coins(domain=None)
         tx = wallet.make_unsigned_transaction(coins=coins, outputs=outputs, fee_policy=FixedFeePolicy(20000), base_tx=tx)
         tx.set_rbf(True)
@@ -2050,7 +2050,7 @@ class TestWalletSending(ElectrumTestCase):
 
         # create new tx (output should be batched with existing!)
         # new input will be needed!
-        outputs = [PartialTxOutput.from_address_and_value('2NCVwbmEpvaXKHpXUGJfJr9iB5vtRN3vcut', 6_000_000)]
+        outputs = [PartialTxOutput.from_address_and_value('Qfrhin74wgaQS1HWtQhKvr9cEKLFGRpYV9', 6_000_000)]
         coins = wallet.get_spendable_coins(domain=None)
         tx = wallet.make_unsigned_transaction(coins=coins, outputs=outputs, fee_policy=FixedFeePolicy(100000), base_tx=tx)
         tx.set_rbf(True)
@@ -2109,7 +2109,7 @@ class TestWalletSending(ElectrumTestCase):
         self.assertEqual(3, len(tx1.outputs()))
 
         tx2_additional_output = [
-            PartialTxOutput.from_address_and_value("tb1qnp9z33k8dz22dfklvyusv95hp7n3gc0yamzp6mj9y9es636ekrxs5mjmzp", 510_000)
+            PartialTxOutput.from_address_and_value("tltc1qnp9z33k8dz22dfklvyusv95hp7n3gc0yamzp6mj9y9es636ekrxstcw6a7", 510_000)
         ]
         tx2 = wallet.make_unsigned_transaction(
             base_tx=tx1,
@@ -2287,7 +2287,7 @@ class TestWalletSending(ElectrumTestCase):
         funding_txid = funding_tx.txid()
         wallet.adb.receive_tx_callback(funding_tx, tx_height=TX_HEIGHT_UNCONFIRMED)
 
-        dest_addr = "tb1qtzhwpufqr5dwztdaysfqnwlf9m29uwdkq8zm9w"
+        dest_addr = "tltc1qtzhwpufqr5dwztdaysfqnwlf9m29uwdke0q948"
         # first payment to dest_addr
         outputs1 = [PartialTxOutput.from_address_and_value(dest_addr, 200_000)]
         coins = wallet.get_spendable_coins(domain=None)
@@ -2554,7 +2554,7 @@ class TestWalletSending(ElectrumTestCase):
 
         privkeys = ['cUygTZe4jZLVwE4G44NznCPTeGvgsgassqucUHkAJxGC71Rst2kH',]
         network = NetworkMock()
-        dest_addr = 'tb1q5uy5xjcn55gwdkmghht8yp3vwz3088f6e3e0em'
+        dest_addr = 'tltc1q5uy5xjcn55gwdkmghht8yp3vwz3088f6qem3fj'
         tx = await sweep(privkeys, network=network, to_address=dest_addr, fee_policy=FixedFeePolicy(5000), locktime=2420006, tx_version=2)
 
         tx_copy = tx_from_any(tx.serialize())
@@ -2604,7 +2604,7 @@ class TestWalletSending(ElectrumTestCase):
 
         privkeys = ['p2pkh:cN3LiXmurmGRF5xngYd8XS2ZsP2KeXFUh4SH7wpC8uJJzw52JPq1',]
         network = NetworkMock()
-        dest_addr = 'tb1q782f750ekkxysp2rrscr6yknmn634e2pv8lktu'
+        dest_addr = 'tltc1q782f750ekkxysp2rrscr6yknmn634e2p40agm4'
         tx = await sweep(privkeys, network=network, to_address=dest_addr, fee_policy=FixedFeePolicy(1000), locktime=2420010, tx_version=2)
 
         tx_copy = tx_from_any(tx.serialize())
@@ -2629,7 +2629,7 @@ class TestWalletSending(ElectrumTestCase):
 
         privkeys = ['p2wpkh-p2sh:cQMRGsiEsFX5YoxVZaMEzBruAkCWnoFf1SG7SRm2tLHDEN165TrA',]
         network = NetworkMock()
-        dest_addr = 'tb1qu7n2tzm90a3f29kvxlhzsc7t40ddk075ut5w44'
+        dest_addr = 'tltc1qu7n2tzm90a3f29kvxlhzsc7t40ddk0759rks9u'
         tx = await sweep(privkeys, network=network, to_address=dest_addr, fee_policy=FixedFeePolicy(500), locktime=2420010, tx_version=2)
 
         tx_copy = tx_from_any(tx.serialize())
@@ -2654,7 +2654,7 @@ class TestWalletSending(ElectrumTestCase):
 
         privkeys = ['p2wpkh:cV2BvgtpLNX328m4QrhqycBGA6EkZUFfHM9kKjVXjfyD53uNfC4q',]
         network = NetworkMock()
-        dest_addr = 'tb1qhuy2e45lrdcp9s4ezeptx5kwxcnahzgpar9scc'
+        dest_addr = 'tltc1qhuy2e45lrdcp9s4ezeptx5kwxcnahzgpyt8wg3'
 
         with self.subTest(msg="simple sweep"):
             tx = await sweep(privkeys, network=network, to_address=dest_addr, fee_policy=FixedFeePolicy(500), locktime=2420010, tx_version=2)
@@ -2668,7 +2668,7 @@ class TestWalletSending(ElectrumTestCase):
         with self.subTest(msg="watch-only wallet self-sweep"):
             # a watch only wallet with imported address must still be able to self-sweep the address (though kind of pointless)
             # (see https://github.com/spesmilo/electrum/issues/10891)
-            swept_addr = 'tb1q6vu7lmtu6hfg6vvetjh3pwyh82dp83jkm6rf05'
+            swept_addr = 'tltc1q6vu7lmtu6hfg6vvetjh3pwyh82dp83jkzjphla'
             wallet = WalletIntegrityHelper.create_imported_wallet(config=self.config, privkeys=False)
             wallet.import_addresses([swept_addr])
             self.assertTrue(wallet.is_mine(swept_addr))
@@ -3189,7 +3189,7 @@ class TestWalletSending(ElectrumTestCase):
         self.assertEqual(2, len(wallet.get_spendable_coins(nonlocal_only=False)))
 
         # create payment_tx that spends utxo1 and creates a change txo
-        outputs = [PartialTxOutput.from_address_and_value('tb1qrxrp08s5d4cgudlmyfasyme9rgxc7n6z29g2m9', 200_000)]
+        outputs = [PartialTxOutput.from_address_and_value('tltc1qrxrp08s5d4cgudlmyfasyme9rgxc7n6znd25tv', 200_000)]
         coins = wallet.get_spendable_coins()
         payment_tx = wallet.make_unsigned_transaction(coins=[coins[0]], outputs=outputs, fee_policy=FixedFeePolicy(0))
         payment_txid = payment_tx.txid()
@@ -3227,7 +3227,7 @@ class TestWalletSending(ElectrumTestCase):
         funding_tx1 = Transaction('02000000000101bf03f2d37ae084d729e5685d64988c92e8a98cb73062802646dfbb10d77e88410000000000fdffffff02a03007000000000016001443a24a730a7ddd2ce4da777a949a9e87c6ad870920a107000000000016001447597395323a834378d7577d848187684d0d70fe0247304402200e6f1898a0681c4ff1f5995b357c3388ca53fcf56760e0d14d4ea72c48d1134b0220683b8e5045743c087d488dfc5f8c5b7369ff92f611595eaba0dbb0c0009c816e0121021bd313412fad3802801f6c45321a10c7bf35603bf8571aa263ece764d1ab7ef1a2434300')
         wallet.adb.receive_tx_callback(funding_tx1, tx_height=TX_HEIGHT_UNCONFIRMED)
         # create payment_tx that spends utxo1 and creates a change txo
-        outputs = [PartialTxOutput.from_address_and_value('tb1qrxrp08s5d4cgudlmyfasyme9rgxc7n6z29g2m9', 200_000)]
+        outputs = [PartialTxOutput.from_address_and_value('tltc1qrxrp08s5d4cgudlmyfasyme9rgxc7n6znd25tv', 200_000)]
         coins = wallet.get_spendable_coins()
         payment_tx = wallet.make_unsigned_transaction(coins=coins, outputs=outputs, fee_policy=FixedFeePolicy(0))
         payment_txid = payment_tx.txid()
@@ -3376,18 +3376,18 @@ class TestWalletSending(ElectrumTestCase):
             {txi.prevout.to_str() for txi in wallet.get_spendable_coins()})
         self.assertEqual(
             {'52e669a20a26c8b3df5b41e5e6309b18bcde8e1ad7ea17a18f63b6dc6c8becc0:1'},
-            {txi.prevout.to_str() for txi in wallet.get_spendable_coins(["tb1q6n99dl96mx8mfh90m3tn5awk5mllkzdh25dw7z"])})
+            {txi.prevout.to_str() for txi in wallet.get_spendable_coins(["tltc1q6n99dl96mx8mfh90m3tn5awk5mllkzdhnu0swt"])})
 
         utxo1 = "c36a6e1cd54df108e69574f70bc9b88dc13beddc70cfad9feb7f8f6593255d4a:1"
         utxo2 = "52e669a20a26c8b3df5b41e5e6309b18bcde8e1ad7ea17a18f63b6dc6c8becc0:1"
 
         # test freezing an address
         with self.subTest(msg="freeze_address"):
-            wallet.set_frozen_state_of_addresses(["tb1q6n99dl96mx8mfh90m3tn5awk5mllkzdh25dw7z"], freeze=True)
+            wallet.set_frozen_state_of_addresses(["tltc1q6n99dl96mx8mfh90m3tn5awk5mllkzdhnu0swt"], freeze=True)
             self.assertEqual(
                 {utxo1},
                 {txi.prevout.to_str() for txi in wallet.get_spendable_coins()})
-            wallet.set_frozen_state_of_addresses(["tb1q6n99dl96mx8mfh90m3tn5awk5mllkzdh25dw7z"], freeze=False)
+            wallet.set_frozen_state_of_addresses(["tltc1q6n99dl96mx8mfh90m3tn5awk5mllkzdhnu0swt"], freeze=False)
             self.assertEqual(
                 {utxo1, utxo2},
                 {txi.prevout.to_str() for txi in wallet.get_spendable_coins()})
@@ -3434,7 +3434,7 @@ class TestWalletSending(ElectrumTestCase):
         self.assertEqual('98c039c9b528a8edf2c64e295bb50cf773ddbf418c98119ef54c31b60e73c322', funding_txid)
         wallet.adb.receive_tx_callback(funding_tx, tx_height=TX_HEIGHT_UNCONFIRMED)
 
-        outputs = [PartialTxOutput.from_address_and_value("tb1q0ezagv55krljkz9973fryeyczhj3dnlsgr02g7", 123456)]
+        outputs = [PartialTxOutput.from_address_and_value("tltc1q0ezagv55krljkz9973fryeyczhj3dnls3td5ch", 123456)]
         coins = wallet.get_spendable_coins(domain=None)
 
         # create spending tx
@@ -3504,7 +3504,7 @@ class TestWalletSending(ElectrumTestCase):
         self.assertEqual('c70d83827d09b334bb373738be25c93dbe7dd37186d09bb10cae80704da06f91', funding_txid)
         wallet.adb.receive_tx_callback(funding_tx, tx_height=TX_HEIGHT_UNCONFIRMED)
 
-        outputs = [PartialTxOutput.from_address_and_value("tb1q0ezagv55krljkz9973fryeyczhj3dnlsgr02g7", 123456)]
+        outputs = [PartialTxOutput.from_address_and_value("tltc1q0ezagv55krljkz9973fryeyczhj3dnls3td5ch", 123456)]
         coins = wallet.get_spendable_coins(domain=None)
 
         # create spending tx
@@ -3571,7 +3571,7 @@ class TestWalletSending(ElectrumTestCase):
         wallet1b.adb.receive_tx_callback(funding_tx, tx_height=TX_HEIGHT_UNCONFIRMED)
 
         # cosignerA creates and signs the tx
-        outputs = [PartialTxOutput.from_address_and_value("tb1qgacvp0zvgtk3etggjayuezrc2mkql8veshv4xw", 200_000)]
+        outputs = [PartialTxOutput.from_address_and_value("tltc1qgacvp0zvgtk3etggjayuezrc2mkql8veflwtk8", 200_000)]
         coins = wallet1a.get_spendable_coins(domain=None)
         tx = wallet1a.make_unsigned_transaction(coins=coins, outputs=outputs, fee_policy=FixedFeePolicy(5000))
         tx.set_rbf(True)
@@ -3664,7 +3664,7 @@ class TestWalletSending(ElectrumTestCase):
         self.assertEqual('9d221a69ca3997cbeaf5624d723e7dc5f829b1023078c177d37bdae95f37c539', funding_tx.txid())
         wallet1.adb.receive_tx_callback(funding_tx, tx_height=TX_HEIGHT_UNCONFIRMED)
 
-        outputs = [PartialTxOutput.from_address_and_value('tb1qgacvp0zvgtk3etggjayuezrc2mkql8veshv4xw', '!')]
+        outputs = [PartialTxOutput.from_address_and_value('tltc1qgacvp0zvgtk3etggjayuezrc2mkql8veflwtk8', '!')]
         coins = wallet1.get_spendable_coins(domain=None)
         tx = wallet1.make_unsigned_transaction(coins=coins, outputs=outputs, fee_policy=FixedFeePolicy(1000))
         self.assertEqual(2, len(tx.inputs()))
@@ -3707,7 +3707,7 @@ class TestWalletSending(ElectrumTestCase):
         funding_tx = Transaction('02000000000101d55f9bf809ac8da2e0369762a5e0564b987acd2f0e2919e963bf73b0a6d05cba0100000000fdffffff0240420f0000000000160014e3c966766c2f95d9768ec3913207ed32f361ce9114ca10000000000016001458d65b7019466e3a20e2e5bce17c7fba24d2d9fd02473044022029512b2a4b470208496d3a79ab846eecd944261744195930f2f4cbe1435e392b0220214af4e24af8d78a4a85fbe29365d79bec2541416df740a3cd4080dc9ca0bdbb012102f6a8f9c92f637f894f163a6536a972c3d0cb81eba703bc32325ebb199c59e65efb714c00')
         wallet1.adb.receive_tx_callback(funding_tx, tx_height=TX_HEIGHT_UNCONFIRMED)
 
-        outputs = [PartialTxOutput.from_address_and_value('tb1qhkyjkuwtwh9fh78dqfvtqvr52q3spvvmzcpw5z', '!')]
+        outputs = [PartialTxOutput.from_address_and_value('tltc1qhkyjkuwtwh9fh78dqfvtqvr52q3spvvmmsrsyt', '!')]
         coins = wallet1.get_spendable_coins(domain=None)
         tx1 = wallet1.make_unsigned_transaction(coins=coins, outputs=outputs, fee_policy=FixedFeePolicy(1000))
         self.assertEqual(1, len(tx1.inputs()))
@@ -4133,8 +4133,8 @@ class TestWalletOfflineSigning(ElectrumTestCase):
         wallet_offline.import_private_key('p2wpkh:cTKEUyG8Q8t1GmBzy2jc9b9C6XPM5x2kE2xwapAAtkvKjdUXGgXA', password=None)
         wallet_online = WalletIntegrityHelper.create_imported_wallet(privkeys=False, config=self.config)
         wallet_online.import_address('myfTqNq3cyxECtTR5uQukdZos7UfXa3vFU')
-        wallet_online.import_address('2N9BwLxhmiWuRHyTtZk6L52jJEtkukfGTo2')
-        wallet_online.import_address('tb1qkyrls8xvh8ynyrwly89kqu5y8yhf3znnx920t9')
+        wallet_online.import_address('QcYhTya1jcxWSADwBr8M9jAjPHCjcfim57')
+        wallet_online.import_address('tltc1qkyrls8xvh8ynyrwly89kqu5y8yhf3znnldg3mv')
 
         # bootstrap wallet_online (funding each address separately)
         funding_tx1 = Transaction('02000000000102a96b792a0872e5d669d503607beb823c99add690bb7c3df794d4b9539228fd8f0000000000fdffffff1306475c0380fe15237a5e800ff8adb415e32526cf284569619e43435e528bfd0000000000fdffffff02e878010000000000160014b32ed4fc9f845698d440cc2bb84a4c4443877309a0860100000000001976a914c70e40272d54659ce757b1a8b20091a26c2d404588ac02473044022048c4436152bf294fea37c89b2d9fca334ca56eb33147acd79a0f712e742edccc022058397bd3c91c8c82318c2dde32dce0c028e1f8d7dc77e394b867498b0195025c0121025635408bbafc2e28981744b28d96beda9582cac0dc49262c7fb2d6d8259c60a10247304402205f50a5cfee40eae71b1a8ceaf7d27347155a50fd0173662a37f86a0884894cbd022040c2ae5eb75a9c23b28200f8be4de576d1ae71b0c1ed3a5f5691b460fb96b05f0121031a95e3afc00c3be5f9c170b1bd0192f5c673741fd641c12490d8b646dd85cb036dfa4800')
@@ -4145,7 +4145,7 @@ class TestWalletOfflineSigning(ElectrumTestCase):
         wallet_online.adb.receive_tx_callback(funding_tx3, tx_height=TX_HEIGHT_UNCONFIRMED)
 
         # create unsigned tx
-        outputs = [PartialTxOutput.from_address_and_value('tb1qjy38fmma9vj0tl4y9u3hj0lhj03p860c70ss06', "!")]
+        outputs = [PartialTxOutput.from_address_and_value('tltc1qjy38fmma9vj0tl4y9u3hj0lhj03p860c88jwln', "!")]
         tx = wallet_online.make_unsigned_transaction(outputs=outputs, fee_policy=FixedFeePolicy(5000), rbf=True)
         tx.locktime = 4782701
         tx.version = 2
@@ -4774,7 +4774,7 @@ class TestWalletHistory_HelperFns(ElectrumTestCase):
         wallet1.adb.receive_tx_callback(funding_tx, tx_height=TX_HEIGHT_UNCONFIRMED)
 
         # wallet1 -> wallet2
-        outputs = [PartialTxOutput.from_address_and_value("2MuUcGmQ2mLN3vjTuqDSgZpk4LPKDsuPmhN", 165000)]
+        outputs = [PartialTxOutput.from_address_and_value("QNqNPnGGnSR94vDxTKUheXBVUmm3q2HZ19", 165000)]
         tx = wallet1.make_unsigned_transaction(outputs=outputs, fee_policy=FixedFeePolicy(5000), tx_version=1, rbf=False)
         self.assertEqual(
             "wsh(sortedmulti(2,[b2e35a7d/1h]tpubD9aPYLPPYw8MxU3cD57LwpV5v7GomHxdv62MSbPcRkp47zwXx69ACUFsKrj8xzuzRrij9FWVhfvkvNqtqsr8ZtefkDsGZ9GLuHzoS6bXyk1/0/0,[53b77ddb/1h]tpubD8spLJysN7v7V1KHvkZ7AwjnXShKafopi7Vu3Ahs2S46FxBPTode8DgGxDo55k4pJvETGScZFwnM5f2Y31EUjteJdhxR73sjr9ieydgah2U/0/0,[43067d63/1h]tpubD8khd1g1tzFeKeaU59QV811hyvhwn9KDfy5sqFJ5m2wJLw6rUt4AZviqutRPXTUAK4SpU2we3y2WBP916Ma8Em4qFGcbYkFvXVfpGYV3oZR/0/0))",
@@ -4815,7 +4815,7 @@ class TestWalletHistory_HelperFns(ElectrumTestCase):
 
 class TestWalletHistory_CacheInvalidation(ElectrumTestCase):
     TESTNET = True
-    # funds tb1qwllx6238azrqcfudf5kdjzadw94mj5s653v5e7 (of the seed below) with 1_999_890 sat:
+    # funds tltc1qwllx6238azrqcfudf5kdjzadw94mj5s6dew2fh (of the seed below) with 1_999_890 sat:
     FUNDING_TX = "0200000000010132515e6aade1b79ec7dd3bac0896d8b32c56195d23d07d48e21659cef24301560100000000fdffffff0112841e000000000016001477fe6d2a27e8860c278d4d2cd90bad716bb9521a02473044022041ed68ef7ef122813ac6a5e996b8284f645c53fbe6823b8e430604a8915a867802203233f5f4d347a687eb19b2aa570829ab12aeeb29a24cc6d6d20b8b3d79e971ae012102bee0ee043817e50ac1bb31132770f7c41e35946ccdcb771750fb9696bdd1b307ad951d00"
     FUNDING_TXID = "db949963c3787c90a40fb689ffdc3146c27a9874a970d1fd20921afbe79a7aa9"
 
@@ -4885,7 +4885,7 @@ class TestWalletHistory_CacheInvalidation(ElectrumTestCase):
         w = self.create_wallet_with_mined_funding_tx()
         coins = w.get_spendable_coins(None)  # fills the utxo cache
         w.adb.add_unverified_or_unconfirmed_tx(self.FUNDING_TXID, TX_HEIGHT_UNCONF_PARENT)
-        outputs = [PartialTxOutput.from_address_and_value("tb1qgh5c088he4d559wl0hw27hrdeg8p2z96pefn4q", 100_000)]
+        outputs = [PartialTxOutput.from_address_and_value("tltc1qgh5c088he4d559wl0hw27hrdeg8p2z96c3td9f", 100_000)]
         tx = w.make_unsigned_transaction(outputs=outputs, coins=coins, fee_policy=FixedFeePolicy(5000))
         txin = tx.inputs()[0]
         self.assertEqual(TX_HEIGHT_UNCONF_PARENT, txin.block_height)

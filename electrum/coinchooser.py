@@ -363,12 +363,16 @@ class CoinChooserBase(Logger):
             _, fee_increase = mwebd.create(tx, keystore, fee_estimator_vb)
             sum_change = sum([x.value for x in change])
             for x in change: x.value -= ceil(x.value / sum_change * fee_increase)
-            # Drop zero-value outputs left over after the MWEB fee adjustment
-            # (e.g. change outputs reduced to 0), but keep legitimate
-            # zero-value OP_RETURN outputs (e.g. the recoverable-channels
-            # backup data added to Lightning funding transactions).
+            # Drop zero-value change outputs left over after the MWEB fee
+            # adjustment (e.g. change outputs reduced to 0), but keep
+            # legitimate zero-value OP_RETURN outputs (e.g. the
+            # recoverable-channels backup data added to Lightning funding
+            # transactions) and legitimate zero-value user outputs
+            # (e.g. a user explicitly requesting a 0-value output).
             tx._outputs = [x for x in tx.outputs()
-                           if x.value > 0 or x.scriptpubkey.startswith(bytes([opcodes.OP_RETURN]))]
+                           if x.value > 0
+                           or x.scriptpubkey.startswith(bytes([opcodes.OP_RETURN]))
+                           or not any(x is y for y in change)]
             tx2, _ = mwebd.create(tx, keystore, fee_estimator_vb)
             change_added_back = [x for x in base_change if x.value >= dust_threshold]
             tx.add_outputs(change_added_back)
