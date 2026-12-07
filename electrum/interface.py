@@ -1463,11 +1463,25 @@ class Interface(Logger):
             timeout = self.network.get_network_timeout_seconds(NetworkTimeout.Urgent)
         if any(DummyAddress.is_dummy_address(txout.address) for txout in tx.outputs()):
             raise DummyAddressUsedInTxException("tried to broadcast tx with dummy address!")
+        # LNCR has no MWEB support: only route MWEB transactions through the
+        # mwebd daemon. Regular transactions go straight to the Electrum
+        # server, as in upstream Electrum. Without this, every broadcast
+        # calls mwebd.stub_async(), which starts libmwebd -- and when the
+        # native library is not installed, libmwebd() calls os._exit(1) and
+        # kills the daemon (e.g. every Lightning channel funding broadcast).
+        is_mweb_tx = (
+            any(getattr(txin, 'mweb_output_id', None) for txin in tx.inputs())
+            or any(bitcoin.is_mweb_address(txout.address) for txout in tx.outputs())
+        )
         try:
-            stub = mwebd.stub_async()
-            resp = await stub.Broadcast(BroadcastRequest(raw_tx=bfh(rawtx)))
-            tx._cached_txid = resp.txid
-            out = txid_calc = resp.txid
+            if is_mweb_tx:
+                stub = mwebd.stub_async()
+                resp = await stub.Broadcast(BroadcastRequest(raw_tx=bfh(rawtx)))
+                tx._cached_txid = resp.txid
+                out = txid_calc = resp.txid
+            else:
+                out = await self.session.send_request('blockchain.transaction.broadcast', [rawtx], timeout=timeout)
+                # note: both 'out' and exception messages are untrusted input from the server
         except (RequestTimedOut, asyncio.CancelledError, asyncio.TimeoutError):
             raise  # pass-through
         except aiorpcx.jsonrpc.CodeMessageError as e:
