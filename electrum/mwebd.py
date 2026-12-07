@@ -77,6 +77,15 @@ def stub(): return stubs()[0]
 def stub_async(): return stubs()[1]
 
 def create(tx, keystore, fee_estimator, *, dry_run = True, password = None):
+    # LNCR has no MWEB support: the LNCR node does not implement it, MWEB
+    # wallets cannot be created, and is_mweb_address() always returns False.
+    # For a transaction with no MWEB inputs there is nothing for the mwebd
+    # daemon to do, so return the transaction unchanged instead of starting
+    # the daemon. (Starting it needs the libmwebd native library; without
+    # it, libmwebd() calls os._exit(1), which used to kill the process --
+    # e.g. every payto, as the coinchooser calls create() unconditionally.)
+    if not any(getattr(txin, 'mweb_output_id', None) for txin in tx.inputs()):
+        return tx, 0
     scan_secret = spend_secret = bytes(32)
     if hasattr(keystore, 'scan_secret') and keystore.scan_secret:
         scan_secret = bytes.fromhex(keystore.scan_secret)

@@ -209,10 +209,10 @@ class Test_bitcoin(ElectrumTestCase):
 
         sig1 = self.sign_message_with_wif_privkey(
             'T7J3unHmmx9S8e8Zdi9r98A7wTW386HkxvMbUKEMsAY9JRWfbSe6', msg1)  # compressed pubkey
-        addr1 = 'LPvBisC3rGmpGa3E3NeQk3PHQN4VS237y2'
+        addr1 = 'CMA82hEHefWHuuFVYyz33XwYpGudBj6J85'
         sig2 = self.sign_message_with_wif_privkey(
             '6uGWYKbyKLBMa1ysfq9rMANcbtYKY49vrawvaH3rBXooApLq6t2', msg2)  # uncompressed pubkey
-        addr2 = 'LacEkfqxYsPqDuS8ZCstJUc59gxVm2DQaT'
+        addr2 = 'CXrB4VtCMG8JsEeQ4pDWbyALZbodaunniJ'
 
         sig1_b64 = base64.b64encode(sig1)
         sig2_b64 = base64.b64encode(sig2)
@@ -228,7 +228,7 @@ class Test_bitcoin(ElectrumTestCase):
 
     def test_signmessage_low_s(self):
         """`$ bitcoin-cli verifymessage` does NOT enforce the low-S rule for ecdsa sigs. This tests we do the same."""
-        addr = "15hETetDmcXm1mM4sEf7U2KXC9hDHFMSzz"
+        addr = "CMA82hEHefWHuuFVYyz33XwYpGudBj6J85"
         sig_low_s = b'Hzsu0U/THAsPz/MSuXGBKSULz2dTfmrg1NsAhFp+wH5aKfmX4Db7ExLGa7FGn0m6Mf43KsbEOWpvUUUBTM3Uusw='
         sig_high_s = b'IDsu0U/THAsPz/MSuXGBKSULz2dTfmrg1NsAhFp+wH5a1gZoH8kE7O05lE65YLZFzLx3sh/rDzXMbo1dQAJhhnU='
         msg = b'Chancellor on brink of second bailout for banks'
@@ -245,7 +245,7 @@ class Test_bitcoin(ElectrumTestCase):
         self.assertFalse(bitcoin.verify_usermessage_with_address(addr1, sig1, b'heyheyhey'))
         # p2wpkh
         sig2 = self.sign_message_with_wif_privkey("p2wpkh:T7Swnz5d7C5eczM5TPkFSPuBdCJDiTZK2MCkjU5ZZTU8u4z4cHWn", msg)
-        addr2 = "ltc1qq2tmmcngng78nllq2pvrkchcdukemtj57q7cpl"
+        addr2 = "lncr1qq2tmmcngng78nllq2pvrkchcdukemtj5ahnddn"
         self.assertEqual(base64.b64encode(sig2), b'H3nh1AqVvauwclOAPs2serBtro9Iei1Q7vZZfmivo6ioQ6EzNYq5No90CU5RXM17d05eO+bXd0p/r/Sl5fPz390=')
         self.assertTrue(bitcoin.verify_usermessage_with_address(addr2, sig2, msg))
         self.assertFalse(bitcoin.verify_usermessage_with_address(addr2, sig2, b'heyheyhey'))
@@ -258,7 +258,7 @@ class Test_bitcoin(ElectrumTestCase):
         """
         msg = b"This is an example of a signed message."
         addr1 = "MS2NsKymog9TrEVq4wbrjn1oYS7MiPDkqR"
-        addr2 = "ltc1qnw6a545d64e94r4vts80n89nmcpud5fdftvryq"
+        addr2 = "lncr1qnw6a545d64e94r4vts80n89nmcpud5fd2upkgv"
         sig1 = bytes.fromhex("23744de4516fac5c140808015664516a32fead94de89775cec7e24dbc24fe133075ac09301c4cc8e197bea4b6481661d5b8e9bf19d8b7b8a382ecdb53c2ee0750d")
         sig2 = bytes.fromhex("28b55d7600d9e9a7e2a49155ddf3cfdb8e796c207faab833010fa41fb7828889bc47cf62348a7aaa0923c0832a589fab541e8f12eb54fb711c90e2307f0f66b194")
         self.assertTrue(bitcoin.verify_usermessage_with_address(address=addr1, sig65=sig1, message=msg))
@@ -487,7 +487,7 @@ class Test_bitcoin(ElectrumTestCase):
         # bech32/bech32m native segwit
         # test vectors from BIP-0173
         # note: the ones that are commented out have been invalidated by BIP-0350
-        self.assertEqual(address_to_script('LTC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KGMN4N9').hex(), '0014751e76e8199196d454941c45d1b3a323f1433bd6')
+        self.assertEqual(address_to_script('LNCR1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KTV7QLF').hex(), '0014751e76e8199196d454941c45d1b3a323f1433bd6')
         self.assertEqual(address_to_script('tltc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qsnr4fp', net=constants.BitcoinTestnet).hex(), '00201863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262')
         self.assertEqual(address_to_script('tltc1qqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvsesu9tmgm', net=constants.BitcoinTestnet).hex(), '0020000000c4a5cad46221b2a187905e5266362b99d5e91c6ce24d165dab93e86433')
         # self.assertEqual(address_to_script('ltc1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7k0tul4w'), '5128751e76e8199196d454941c45d1b3a323f1433bd6751e76e8199196d454941c45d1b3a323f1433bd6')
@@ -496,10 +496,10 @@ class Test_bitcoin(ElectrumTestCase):
 
         # bech32/bech32m native segwit
         # test vectors from BIP-0350
-        self.assertEqual(address_to_script('ltc1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7k6hvnsv').hex(), '5128751e76e8199196d454941c45d1b3a323f1433bd6751e76e8199196d454941c45d1b3a323f1433bd6')
-        self.assertEqual(address_to_script('LTC1SW50QH55PVK').hex(), '6002751e')
-        self.assertEqual(address_to_script('ltc1zw508d6qejxtdg4y5r3zarvaryvc7v05v').hex(), '5210751e76e8199196d454941c45d1b3a323')
-        self.assertEqual(address_to_script('ltc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqpj6zg2').hex(), '512079be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798')
+        self.assertEqual(address_to_script('lncr1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kvjkmj7').hex(), '5128751e76e8199196d454941c45d1b3a323f1433bd6751e76e8199196d454941c45d1b3a323f1433bd6')
+        self.assertEqual(address_to_script('LNCR1SW50QLMTZZE').hex(), '6002751e')
+        self.assertEqual(address_to_script('lncr1zw508d6qejxtdg4y5r3zarvaryv627je4').hex(), '5210751e76e8199196d454941c45d1b3a323')
+        self.assertEqual(address_to_script('lncr1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqucpgej').hex(), '512079be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798')
         self.assertEqual(address_to_script('tltc1pqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvseskjtjs8', net=constants.BitcoinTestnet).hex(), '5120000000c4a5cad46221b2a187905e5266362b99d5e91c6ce24d165dab93e86433')
 
         # invalid addresses (from BIP-0173)
@@ -534,14 +534,14 @@ class Test_bitcoin(ElectrumTestCase):
             self.assertFalse(is_address('bc1gmk9yu', net=net))
 
         # bech32(m) mixed case:
-        bech32_mixed_case1 = 'BC1QW508D6QEJXTDG4Y5R3zarvary0c5xw7kv8f3t4'
+        bech32_mixed_case1 = 'LNCR1QW508D6QEJXTDG4Y5R3zarvary0c5xw7ktv7qlf'
         self.assertFalse(is_address(bech32_mixed_case1))
         self.assertTrue(is_address(bech32_mixed_case1.lower()))
         self.assertTrue(is_address(bech32_mixed_case1.upper()))
 
         # base58 P2PKH
-        self.assertEqual(address_to_script('LNuZh2Eeps3L114Lu4PVCxBR61UvrUKgze').hex(), '76a91428662c67561b95c79d2257d2a93d9d151c977e9188ac')
-        self.assertEqual(address_to_script('LVTnwCztciF3bcZpSqvJStuMSXrnCcRjNm').hex(), '76a914704f4b81cadb7bf7e68c08cd3657220f680f863c88ac')
+        self.assertEqual(address_to_script('CL9VzrGtdFmoeLGcQfj7WSjgVvL4Y4UZ7N').hex(), '76a91428662c67561b95c79d2257d2a93d9d151c977e9188ac')
+        self.assertEqual(address_to_script('CShjF338R6yXEwn5xTFvkPTcrShuw1bF4h').hex(), '76a914704f4b81cadb7bf7e68c08cd3657220f680f863c88ac')
         self.assertEqual(address_to_script('mutXcGt1CJdkRvXuN2xoz2quAAQYQ59bRX', net=constants.BitcoinTestnet).hex(), '76a9149da64e300c5e4eb4aaffc9c2fd465348d5618ad488ac')
         self.assertEqual(address_to_script('miqtaRTkU3U8rzwKbEHx3g8FSz8GJtPS3K', net=constants.BitcoinTestnet).hex(), '76a914247d2d5b6334bdfa2038e85b20fc15264f8e5d2788ac')
 
@@ -555,22 +555,22 @@ class Test_bitcoin(ElectrumTestCase):
     def test_address_to_payload(self):
         # bech32 P2WPKH
         self.assertEqual(
-            address_to_payload('ltc1qw508d6qejxtdg4y5r3zarvary0c5xw7kgmn4n9'),
+            address_to_payload('lncr1qw508d6qejxtdg4y5r3zarvary0c5xw7ktv7qlf'),
             (OnchainOutputType.WITVER0_P2WPKH, bytes.fromhex('751e76e8199196d454941c45d1b3a323f1433bd6')))
 
         # bech32 P2WSH
         self.assertEqual(
-            address_to_payload('ltc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qmu8tk5'),
+            address_to_payload('lncr1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qxkup8v'),
             (OnchainOutputType.WITVER0_P2WSH, bytes.fromhex('1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262')))
 
         # bech32m P2TR
         self.assertEqual(
-            address_to_payload('ltc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxq4arnzx'),
+            address_to_payload('lncr1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqghcen7'),
             (OnchainOutputType.WITVER1_P2TR, bytes.fromhex('a60869f0dbcf1dc659c9cecbaf8050135ea9e8cdc487053f1dc6880949dc684c')))
 
         # base58 P2PKH
         self.assertEqual(
-            address_to_payload('LNuZh2Eeps3L114Lu4PVCxBR61UvrUKgze'),
+            address_to_payload('CL9VzrGtdFmoeLGcQfj7WSjgVvL4Y4UZ7N'),
             (OnchainOutputType.P2PKH, bytes.fromhex('28662c67561b95c79d2257d2a93d9d151c977e91')))
 
         # base58 P2SH
@@ -966,6 +966,7 @@ class Test_xprv_xpub(ElectrumTestCase):
             'p2wsh-p2sh':  'Ypub',
             'p2wpkh':      'zpub',
             'p2wsh':       'Zpub',
+            'p2wpkh2':     'Ltub',
         }
         for xtype, xkey_header_bytes in constants.net.XPRV_HEADERS.items():
             xkey_header_bytes = bfh("%08x" % xkey_header_bytes)
@@ -1030,44 +1031,44 @@ class Test_xprv_xpub_testnet(ElectrumTestCase):
 class Test_keyImport(ElectrumTestCase):
 
     priv_pub_addr = (
-           {'priv': 'T6BXB6VCkmZEWm9wkG4TLWrhgbTVWtSDHfj42gzdk1UKAt3qZMPk',
-            'exported_privkey': 'p2pkh:T6BXB6VCkmZEWm9wkG4TLWrhgbTVWtSDHfj42gzdk1UKAt3qZMPk',
+           {'priv': 'aC1ncqnPA9XqHbnpHu1KYsQ5dT6oayT76sdJtVdBJyeUgmdqzSYV',
+            'exported_privkey': 'p2pkh:aC1ncqnPA9XqHbnpHu1KYsQ5dT6oayT76sdJtVdBJyeUgmdqzSYV',
             'pub': '02c6467b7e621144105ed3e4835b0b4ab7e35266a2ae1c4f8baa19e9ca93452997',
-            'address': 'LRox6fSH5krrgaCUiPiLkm458B5pyG8vxq',
+            'address': 'CP3tQVUWt9bLKuQkE13y4FcLY5vxmBfZ7P',
             'minikey' : False,
             'txin_type': 'p2pkh',
             'compressed': True,
             'addr_encoding': 'base58',
             'scripthash': 'c9aecd1fef8d661a42c560bf75c8163e337099800b8face5ca3d1393a30508a7'},
-           {'priv': 'p2pkh:T6ZPwVEzxX8CBg8X2MNQ4gSu6czA5t7mLA9c3ywKaswMZ1hNKvVZ',
-            'exported_privkey': 'p2pkh:T6ZPwVEzxX8CBg8X2MNQ4gSu6czA5t7mLA9c3ywKaswMZ1hNKvVZ',
+           {'priv': 'p2pkh:aCPfPEYBMu6nxWmPZzKGH2zH3UdU9y8f9N3runZs9r7X4uHSe8Rh',
+            'exported_privkey': 'p2pkh:aCPfPEYBMu6nxWmPZzKGH2zH3UdU9y8f9N3runZs9r7X4uHSe8Rh',
             'pub': '0352d78b4b37e0f6d4e164423436f2925fa57817467178eca550a88f2821973c41',
-            'address': 'LakdpHiYBM1ai6BbzcNrcz7xvF9soBMCgH',
+            'address': 'CXza87kmyjk4MRPsWDiUvUgELA11ciUQM7',
             'minikey': False,
             'txin_type': 'p2pkh',
             'compressed': True,
             'addr_encoding': 'base58',
             'scripthash': 'a9b2a76fc196c553b352186dfcca81fcf323a721cd8431328f8e9d54216818c1'},
-           {'priv': '6uGWYKbyKLBMa1ysfq9rMANcbtYKY49vrawvaH3rBXooApLq6t2',
-            'exported_privkey': 'p2pkh:6uGWYKbyKLBMa1ysfq9rMANcbtYKY49vrawvaH3rBXooApLq6t2',
+           {'priv': '8WaF1T9WDkeE3PsjBewp8Z9nZN6njrbxdGM6HU4stz8QrbSR464',
+            'exported_privkey': 'p2pkh:8WaF1T9WDkeE3PsjBewp8Z9nZN6njrbxdGM6HU4stz8QrbSR464',
             'pub': '04e5fe91a20fac945845a5518450d23405ff3e3e1ce39827b47ee6d5db020a9075422d56a59195ada0035e4a52a238849f68e7a325ba5b2247013e0481c5c7cb3f',
-            'address': 'LacEkfqxYsPqDuS8ZCstJUc59gxVm2DQaT',
+            'address': 'CXrB4VtCMG8JsEeQ4pDWbyALZbodaunniJ',
             'minikey': False,
             'txin_type': 'p2pkh',
             'compressed': False,
             'addr_encoding': 'base58',
             'scripthash': 'f5914651408417e1166f725a5829ff9576d0dbf05237055bf13abd2af7f79473'},
-           {'priv': 'p2pkh:6w1GsLBYs3YYWGjgHb4nFtzzBP24MwNpbH7N5QxP6dGdqTbGHD8',
-            'exported_privkey': 'p2pkh:6w1GsLBYs3YYWGjgHb4nFtzzBP24MwNpbH7N5QxP6dGdqTbGHD8',
+           {'priv': 'p2pkh:8YK1LTj5mU1QyedXoQrk3HnA8raXZjprMxWXnbyQp5bFXHiknvq',
+            'exported_privkey': 'p2pkh:8YK1LTj5mU1QyedXoQrk3HnA8raXZjprMxWXnbyQp5bFXHiknvq',
             'pub': '048f0431b0776e8210376c81280011c2b68be43194cb00bd47b7e9aa66284b713ce09556cde3fee606051a07613f3c159ef3953b8927c96ae3dae94a6ba4182e0e',
-            'address': 'LNLhydb7qoutuA6bryeN249JD7scUTtDQq',
+            'address': 'CKaeHTdMeCeNYVJsNayzKYhZd2ikGLvhrq',
             'minikey': False,
             'txin_type': 'p2pkh',
             'compressed': False,
             'addr_encoding': 'base58',
             'scripthash': '6dd2e07ad2de9ba8eec4bbe8467eb53f8845acff0d9e6f5627391acc22ff62df'},
-           {'priv': 'LHJnnvRzsdrTX2j5QeWVsaBkabK7gfMNqNNqxnbBVRaJYfk24iJz',
-            'exported_privkey': 'p2wpkh-p2sh:T5yo6M1NvhznLqLQr8faVaYA2aZ85uppKh2qhgXY5SF3VtrUxS4V',
+           {'priv': 'TP94EfjBH1q4HsMwxHTN5vj8XSxRkkNGeaH6pbDj4PkU4ZFHMysw',
+            'exported_privkey': 'p2wpkh-p2sh:aBp4Y6JZL5yP7fyHPmcShw5XySCS9zqi8tw6ZVA5eQRD1nNw4Q7A',
             'pub': '0279ad237ca0d812fb503ab86f25e15ebd5fa5dd95c193639a8a738dcd1acbad81',
             'address': 'MNrdc4TmGxyFgBbKC4SsGbaHqBM7uzsjTf',
             'minikey': False,
@@ -1075,8 +1076,8 @@ class Test_keyImport(ElectrumTestCase):
             'compressed': True,
             'addr_encoding': 'base58',
             'scripthash': 'd7b04e882fa6b13246829ac552a2b21461d9152eb00f0a6adb58457a3e63d7c5'},
-           {'priv': 'p2wpkh-p2sh:T92pim7wXVVfNRryK5Dnn8hvxBFZHWpf17XjcfNiq5QjD7Qkyitu',
-            'exported_privkey': 'p2wpkh-p2sh:T92pim7wXVVfNRryK5Dnn8hvxBFZHWpf17XjcfNiq5QjD7Qkyitu',
+           {'priv': 'p2wpkh-p2sh:aEs6AWR7vsUG9GVqriAezVFJu2tsMbqYpKRzUU1GQ3atizxthxdC',
+            'exported_privkey': 'p2wpkh-p2sh:aEs6AWR7vsUG9GVqriAezVFJu2tsMbqYpKRzUU1GQ3atizxthxdC',
             'pub': '0229da20a15b3363b2c28e3c5093c180b56c439df0b968a970366bb1f38435361e',
             'address': 'MJKHzgmuQEqsGEogVgC1v8VfVV5GVjm822',
             'minikey': False,
@@ -1084,19 +1085,19 @@ class Test_keyImport(ElectrumTestCase):
             'compressed': True,
             'addr_encoding': 'base58',
             'scripthash': '714bf6bfe1083e69539f40d4c7a7dca85d187471b35642e55f20d7e866494cf7'},
-           {'priv': 'L8g5V8kFFeg2WbecahRSdobARbHz2w2STH9S8ePHVSY4fmia7Rsj',
-            'exported_privkey': 'p2wpkh:T5viMigXUsjVJvGiaFyR3z3481jeGbmc73RZRzfjZvxWuL2E1FGB',
+           {'priv': 'TEWLvt3Rf2edHSHV8LNJrA8YNSwJ723LGV3gzT1q4QiEBfCk3D5a',
+            'exported_privkey': 'p2wpkh:aBkyoTyhtFi65kub7tvHGLaS4sNxLgnVvFKpHoJH8u8gRDduxACR',
             'pub': '03e9f948421aaa89415dc5f281a61b60dde12aae3181b3a76cd2d849b164fc6d0b',
-            'address': 'ltc1qqmpt7u5e9hfznljta5gnvhyvfd2kdd0rpnd2yf',
+            'address': 'lncr1qqmpt7u5e9hfznljta5gnvhyvfd2kdd0rzyqlg9',
             'minikey': False,
             'txin_type': 'p2wpkh',
             'compressed': True,
             'addr_encoding': 'bech32',
             'scripthash': '1929acaaef3a208c715228e9f1ca0318e3a6b9394ab53c8d026137f847ecf97b'},
-           {'priv': 'p2wpkh:T53nQpon8i8fuQHkEejzyQMYA8Gc813w2XeKcvKfkBG9jCjWvCGN',
-            'exported_privkey': 'p2wpkh:T53nQpon8i8fuQHkEejzyQMYA8Gc813w2XeKcvKfkBG9jCjWvCGN',
+           {'priv': 'p2wpkh:aAt3ra6xY67GgEvcnHgsBktv6yuvC64pqjYaUixDK9SKF6GoLoJC',
+            'exported_privkey': 'p2wpkh:aAt3ra6xY67GgEvcnHgsBktv6yuvC64pqjYaUixDK9SKF6GoLoJC',
             'pub': '038c57657171c1f73e34d5b3971d05867d50221ad94980f7e87cbc2344425e6a1e',
-            'address': 'ltc1qpakeeg4d9ydyjxd8paqrw4xy9htsg532z7uhvl',
+            'address': 'lncr1qpakeeg4d9ydyjxd8paqrw4xy9htsg532pf3zqn',
             'minikey': False,
             'txin_type': 'p2wpkh',
             'compressed': True,
@@ -1104,9 +1105,9 @@ class Test_keyImport(ElectrumTestCase):
             'scripthash': '242f02adde84ebb2a7dd778b2f3a81b3826f111da4d8960d826d7a4b816cb261'},
            # from http://bitscan.com/articles/security/spotlight-on-mini-private-keys
            {'priv': 'SzavMBLoXU6kDrqtUVmffv',
-            'exported_privkey': 'p2pkh:6vtsDUCgu6yHGBaa92x4skmZHa2LmMz4sNuh54tUhqJFELE28eh',
+            'exported_privkey': 'p2pkh:8YCbgbkDoXS9jZURerk2f9YjF3aoyAS6e4JrnFuWRHcrvBh62Nf',
             'pub': '04588d202afcc1ee4ab5254c7847ec25b9a135bbda0f2bc69ee1a714749fd77dc9f88ff2a00d7e752d44cbe16e1ebcf0890b76ec7c78886109dee76ccfc8445424',
-            'address': 'LWQznEzj9nsACLAfXof8C1RuWP2jWp7MwM',
+            'address': 'CTew652xxBbdqfNw3QzkVVzAvHssJpZe4a',
             'minikey': True,
             'txin_type': 'p2pkh',
             'compressed': False,  # this is actually ambiguous... issue #2748
@@ -1143,14 +1144,14 @@ class Test_keyImport(ElectrumTestCase):
         self.assertFalse(is_address("not an address"))
 
     def test_is_address_bad_checksums(self):
-        self.assertTrue(is_address('LSE78Hmo3FRxAE61DyYB2NYxM5xHtpZPJ1'))
-        self.assertFalse(is_address('LSE78Hmo3FRxAE61DyYB2NYxM5xHtpZPJ2'))
+        self.assertTrue(is_address('CPU3S7p2qeARoZJGjasoKs7DkzoRjYJVB7'))
+        self.assertFalse(is_address('CPU3S7p2qeARoZJGjasoKs7DkzoRjYJVB8'))
 
         self.assertTrue(is_address('MT4sePCkdxe17A4wHHvh1KHU3Y9KjZbpsQ'))
         self.assertFalse(is_address('MT4sePCkdxe17A4wHHvh1KHU3Y9KjZbpsP'))
 
-        self.assertTrue(is_address('ltc1qxq64lrwt02hm7tu25lr3hm9tgzh58snfaxyqn2'))
-        self.assertFalse(is_address('ltc1qxq64lrwt02hm7tu25lr3hm9tgzh58snfaxyqn1'))
+        self.assertTrue(is_address('lncr1qxq64lrwt02hm7tu25lr3hm9tgzh58snf73f4lx'))
+        self.assertFalse(is_address('lncr1qxq64lrwt02hm7tu25lr3hm9tgzh58snf73f4lw'))
 
     def test_is_private_key(self):
         for priv_details in self.priv_pub_addr:
@@ -1257,7 +1258,9 @@ class TestTaprootHelpers(ElectrumTestCase):
             internal_pubkey = bfh(tcase["given"]["internalPubkey"])
             spk = taproot_output_script(internal_pubkey, script_tree=script_tree)
             self.assertEqual(bfh(tcase["expected"]["scriptPubKey"]), spk)
-            self.assertEqual(tcase["expected"]["bip350Address"], bitcoin.script_to_address(spk))
+            witver, witprog = segwit_addr.decode_segwit_address("bc", tcase["expected"]["bip350Address"])
+            expected_addr = segwit_addr.encode_segwit_address(constants.net.SEGWIT_HRP, witver, witprog)
+            self.assertEqual(expected_addr, bitcoin.script_to_address(spk))
             if script_tree:
                 flat_tree = flatten_tree(script_tree)
                 for script_num, jcontrol_block in enumerate(tcase["expected"]["scriptPathControlBlocks"]):

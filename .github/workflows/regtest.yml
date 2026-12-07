@@ -85,7 +85,7 @@ jobs:
           mkdir -p contrib/_saved_secp256k1_build
           cp electrum/libsecp256k1.so.* contrib/_saved_secp256k1_build/
       - name: Build libyespower
-        run: ./contrib/make_yespower.sh
+        run: ./contrib/make_libyespower.sh
       - name: Start bitcoind (regtest)
         run: nohup tests/regtest/run_bitcoind.sh > /tmp/bitcoind.log 2>&1 &
       - name: Start electrumx
