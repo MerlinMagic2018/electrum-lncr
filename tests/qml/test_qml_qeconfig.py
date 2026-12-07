@@ -97,8 +97,8 @@ class TestConfig(QETestCase):
         self.assertTrue(a.match('1.').hasMatch())
         self.assertTrue(a.match('1.00000000').hasMatch())
         self.assertFalse(a.match('1.000000000').hasMatch())
-        self.assertTrue(a.match('21000000').hasMatch())
-        self.assertFalse(a.match('121000000').hasMatch())
+        self.assertTrue(a.match('91000000').hasMatch())
+        self.assertFalse(a.match('191000000').hasMatch())
 
         self.assertTrue(b.match('1').hasMatch())
         self.assertTrue(b.match('1.').hasMatch())
