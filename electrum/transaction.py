@@ -867,8 +867,9 @@ def get_script_type_from_output_script(scriptpubkey: bytes) -> Optional[str]:
 
 def get_address_from_output_script(_bytes: bytes, *, net=None) -> Optional[str]:
     if len(_bytes) == 66:
-        if net is None: net = constants.net
-        return segwit_addr.encode_segwit_address(net.MWEB_HRP, 0, _bytes)
+        # 66-byte scripts are MWEB outputs. LNCR has no MWEB support
+        # (no MWEB_HRP is configured), so there is no address to return.
+        return None
 
     try:
         decoded = [x for x in script_GetOp(_bytes)]

@@ -448,11 +448,12 @@ def address_to_script(addr: str, *, net=None) -> bytes:
         if not (0 <= witver <= 16):
             raise BitcoinException(f'impossible witness version: {witver}')
         return construct_script([witver, bytes(witprog)])
-    witver, witprog = segwit_addr.decode_segwit_address(net.MWEB_HRP, addr)
-    if witprog is not None:
-        if witver != 0:
-            raise BitcoinException(f'impossible witness version: {witver}')
-        return bytes(witprog)
+    if getattr(net, "MWEB_HRP", None):
+        witver, witprog = segwit_addr.decode_segwit_address(net.MWEB_HRP, addr)
+        if witprog is not None:
+            if witver != 0:
+                raise BitcoinException(f'impossible witness version: {witver}')
+            return bytes(witprog)
     addrtype, hash_160_ = b58_address_to_hash160(addr)
     if addrtype == net.ADDRTYPE_P2PKH:
         script = pubkeyhash_to_p2pkh_script(hash_160_)
@@ -735,12 +736,9 @@ def is_taproot_address(addr: str, *, net=None) -> bool:
 
 
 def is_mweb_address(addr: str, *, net=None) -> bool:
-    if net is None: net = constants.net
-    try:
-        witver, witprog = segwit_addr.decode_segwit_address(net.MWEB_HRP, addr)
-    except Exception as e:
-        return False
-    return witprog is not None
+    # LNCR has no MWEB support: no MWEB HRP is configured on any network,
+    # so no address can ever be an MWEB address.
+    return False
 
 
 def is_b58_address(addr: str, *, net=None) -> bool:

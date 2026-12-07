@@ -414,10 +414,8 @@ class WCKeystoreType(WalletWizardComponent):
         message = _('Do you want to create a new seed, or to restore a wallet using an existing seed?')
         choices = [
             ChoiceItem(key='createseed', label=_('Create a new seed')),
-            ChoiceItem(key='mwebseed', label=_('Create a new seed') + ' (MWEB)'),
             ChoiceItem(key='haveseed', label=_('I already have a seed')),
             ChoiceItem(key='masterkey', label=_('Use a master key') + ' / Cupcake'),
-            ChoiceItem(key='masterkeymweb', label=_('Use a master key') + ' / Cupcake (MWEB)'),
             ChoiceItem(key='hardware', label=_('Use a hardware device')),
         ]
         self.choice_w = ChoiceWidget(message=message, choices=choices)
@@ -457,8 +455,6 @@ class WCCreateSeed(WalletWizardComponent):
     def on_ready(self):
         if self.wizard_data['wallet_type'] == '2fa':
             self.seed_type = '2fa_segwit'
-        if self.wizard_data['keystore_type'] == 'mwebseed':
-            self.seed_type = 'mweb'
         QTimer.singleShot(1, self.create_seed)
 
     def apply(self):
@@ -706,8 +702,6 @@ class WCScriptAndDerivation(WalletWizardComponent, Logger):
                            extra_data=bip44_derivation(0, bip43_purpose=49)),
                 ChoiceItem(key='p2wpkh', label='native segwit (p2wpkh)',
                            extra_data=bip44_derivation(0, bip43_purpose=84)),
-                ChoiceItem(key='mweb', label='MWEB (mweb)',
-                           extra_data=bip44_derivation(0, bip43_purpose=1000)),
             ]
 
         if self.wizard_data['wallet_type'] == 'standard' and not self.wizard_data['keystore_type'] == 'hardware':
@@ -1443,8 +1437,6 @@ class WCHWXPub(WalletWizardComponent, Logger):
                 self.root_fingerprint = _client.request_root_fingerprint_from_device()
                 self.label = _client.label()
                 self.soft_device_id = _client.get_soft_device_id()
-                if _xtype == 'mweb' and hasattr(_client, 'get_mweb_keys'):
-                    self.scan_secret, self.spend_pubkey = _client.get_mweb_keys(_derivation)
             except UserFacingException as e:
                 self.error = str(e)
                 self.logger.error(repr(e))

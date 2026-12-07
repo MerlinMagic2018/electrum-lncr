@@ -57,13 +57,6 @@ If you opt out of the compilation, you need to provide libsecp in another way, e
 $ sudo apt-get install libsecp256k1-dev
 ```
 
-#### libmwebd
-
-Install the MWEB support module with:
-```
-$ ./contrib/make_mwebd.sh
-```
-
 #### cryptography
 
 Due to the need for fast symmetric ciphers,
