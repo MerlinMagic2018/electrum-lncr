@@ -12,31 +12,38 @@ from . import ElectrumTestCase
 class TestBlockchain(ElectrumTestCase):
 
     HEADERS = {
-        'A': deserialize_header(bfh("010000000000000000000000000000000000000000000000000000000000000000000000d9ced4ed1130f7b7faad9be25323ffafa33232a17c3edf6cfd97bee6bafbdd97dae5494dffff7f2000000000"), 0),
-        'B': deserialize_header(bfh("00000020f916c456fc51df627885d7d674ed02dc88a225adb3f02ad13eb4938ff3270853186c8dfd970a4545f79916bc1d75c9d00432f57c89209bf3bb115b7612848f509c25f45bffff7f2005000000"), 1),
-        'C': deserialize_header(bfh("00000020e9078937b6b92a74120d9a8876475a6e97227e59b54cf05f87e24eb8b0a7199bbf2cbf153013a1c54abaf70e95198fcef2f3059cc6b4d0f7e876808e7d24d11cc825f45bffff7f2000000000"), 2),
-        'D': deserialize_header(bfh("0000002081e2f5ea4e64d6370c6334a78dc8c128bbc3388ae5be3ec434b61d19b2b26903e71019d7feecd9b8596eca9a67032c5f4641b23b5d731dc393e37de7f9c2f299e725f45bffff7f2001000000"), 3),
-        'E': deserialize_header(bfh("00000020c7c8ca692fade08a253136051e07c62bb0d76af97aa47945bd28335360e91338a3586da94c71753f27c075f57f44faf913c31177a0957bbda42e7699e3a2141aed25f45bffff7f2001000000"), 4),
-        'F': deserialize_header(bfh("00000020c8e83c4c4dc2a38820e8c330eda47aa84eb82722ce1e3a649b8b202501db40bc7aee1d692d1615c3bdf52c291032144ce9e3b258a473c17c745047f3431ff8e2ee25f45bffff7f2000000000"), 5),
-        'O': deserialize_header(bfh("000000209acbe22912d4a4e67a39d7779f04549c724be5f8e081955cce786290081a79903a141ce635cbb1cd2b3a4fcdd0a3380517845ba41736c82a79cab535d31128066526f45bffff7f2001000000"), 6),
-        'P': deserialize_header(bfh("0000002018cca0f1541812329cec7f75e7c13922a5b9976801a320b0d8174846a6285aa09690c2fe7c1a4450c74dc908fe94dd96c3b0637d51475e9e06a78e944a0c7fe28126f45bffff7f2002000000"), 7),
-        'Q': deserialize_header(bfh("000000202fb59385b4e743696bffaa4cf2338202822e446db933ae456b924660d6f69b78148be228a4c3f2061bafe7efdfc4a8d5a94759464b9b5c619994d45dfcaf49e1a126f45bffff7f2002000000"), 8),
-        'R': deserialize_header(bfh("00000020778597da18ab4664f4543c8b27d601aec685073ffeccfb2d7950088602a1f17a15681cb2d00ff889193f6a68a93f5096aeb2d84ca0af6185a462555822552221a626f45bffff7f2001000000"), 9),
-        'S': deserialize_header(bfh("00000020f69aceedf7013f73fe9d508d1e4df9d89700e18b07a2ea1fa8fd19367a07d2af9dc087fc977b06c24a69c682d1afd1020e6dc1f087571ccec66310a786e1548fab26f45bffff7f2000000000"), 10),
-        'T': deserialize_header(bfh("0000002042a4bf62d587d353871034d5128c7ef12479012586bd535d159e1d0b5d3e387f03b243756c25053253aeda309604363460a3911015929e68705bd89dff6fe064b026f45bffff7f2000000000"), 11),
-        'U': deserialize_header(bfh("0000002034f706a01b82ea66aa869a887bf25bbed0dfc0f0f3840994446f1e4fd8f58f7dd67cb902a7d807cee7676cb543feec3e053aa824d5dfb528d5b94f9760313d9db726f45bffff7f2001000000"), 12),
-        'G': deserialize_header(bfh("000000209acbe22912d4a4e67a39d7779f04549c724be5f8e081955cce786290081a79903a141ce635cbb1cd2b3a4fcdd0a3380517845ba41736c82a79cab535d31128066928f45bffff7f2001000000"), 6),
-        'H': deserialize_header(bfh("000000205b976fbe6fccb4c67de1a081747bb888a0cb486b06d0203f76b9b3916cf46d839690c2fe7c1a4450c74dc908fe94dd96c3b0637d51475e9e06a78e944a0c7fe26a28f45bffff7f2000000000"), 7),
-        'I': deserialize_header(bfh("000000206c767e525915ac216be783dbc4554ac569a121ccc4c5dac8abe521dae7eac670148be228a4c3f2061bafe7efdfc4a8d5a94759464b9b5c619994d45dfcaf49e16a28f45bffff7f2000000000"), 8),
-        'J': deserialize_header(bfh("00000020bfa64ff6b96eb438d24c32f2ca27a96d8e20b23671577dce2b37b3a815e9739615681cb2d00ff889193f6a68a93f5096aeb2d84ca0af6185a462555822552221c928f45bffff7f2000000000"), 9),
-        'K': deserialize_header(bfh("00000020b9e0539dedc1177c8f0cb6c90b6afa6953a67e92932cb9852529bd211a9ec4599dc087fc977b06c24a69c682d1afd1020e6dc1f087571ccec66310a786e1548fca28f45bffff7f2000000000"), 10),
-        'L': deserialize_header(bfh("000000206ac59045b5e3b8ec016cb5a56780c0346fb79454b62e95a63c426fb16bb01dc503b243756c25053253aeda309604363460a3911015929e68705bd89dff6fe064ca28f45bffff7f2000000000"), 11),
-        'M': deserialize_header(bfh("00000020bfa64ff6b96eb438d24c32f2ca27a96d8e20b23671577dce2b37b3a815e9739615681cb2d00ff889193f6a68a93f5096aeb2d84ca0af6185a4625558225522214229f45bffff7f2000000000"), 9),
-        'N': deserialize_header(bfh("000000208a469366884904d3f6b51dc44098335404dbe7092f1dc824bcd8608c122b8e299dc087fc977b06c24a69c682d1afd1020e6dc1f087571ccec66310a786e1548f4329f45bffff7f2001000000"), 10),
-        'X': deserialize_header(bfh("00000020b381f50227543a4feea529064fbb654fd3ce9f251c978ee4168cd3c9f41068cb03b243756c25053253aeda309604363460a3911015929e68705bd89dff6fe0649b29f45bffff7f2001000000"), 11),
-        'Y': deserialize_header(bfh("00000020b2c2c09de3206a17c4fd5ec3f7e1e4b4c339f1df94e1498be161ca15df0b6ca4d67cb902a7d807cee7676cb543feec3e053aa824d5dfb528d5b94f9760313d9d9b29f45bffff7f2004000000"), 12),
-        'Z': deserialize_header(bfh("000000202c5fda8478f58b64cdd57b405929b423158c4913374ae1645c56093aad15febb0f2596c29203f8a0f71ae94193092dc8f113be3dbee4579f1e649fa3d6dcc38c622ef45bffff7f2000000000"), 13),
+        'A': deserialize_header(bfh("0100000000000000000000000000000000000000000000000000000000000000000000003ba3edfd7a7b12b27ac72c3e67768f617fc81bc3888a51323a9fb8aa4b1e5e4adae5494dffff7f2002000000"), 0),
+        'B': deserialize_header(bfh("0000002006226e46111a0b59caaf126043eb5bbf28c34f3a5e332a1fc7b2b73cf188910f186c8dfd970a4545f79916bc1d75c9d00432f57c89209bf3bb115b7612848f509c25f45bffff7f2005000000"), 1),
+        'C': deserialize_header(bfh("00000020234b0f273d0d53e67d706c21c12c683ead10ffa27dd1f6d8b2daee4a0f477b24bf2cbf153013a1c54abaf70e95198fcef2f3059cc6b4d0f7e876808e7d24d11cc825f45bffff7f2000000000"), 2),
+        'D': deserialize_header(bfh("0000002089d94a2603d6c18696571a52f7668304788b9cd0b90a279e7c39b228d5d32c1de71019d7feecd9b8596eca9a67032c5f4641b23b5d731dc393e37de7f9c2f299e725f45bffff7f2001000000"), 3),
+        'E': deserialize_header(bfh("00000020059d8cf279cbf801c2938d6481deeadabfd85405860bad4a88ea0c53a66f6815a3586da94c71753f27c075f57f44faf913c31177a0957bbda42e7699e3a2141aed25f45bffff7f2001000000"), 4),
+        'F': deserialize_header(bfh("00000020fa89efcce1d37297284242885358c2f7e660be1517905c653f7519bb73e9d2777aee1d692d1615c3bdf52c291032144ce9e3b258a473c17c745047f3431ff8e2ee25f45bffff7f2000000000"), 5),
+        'O': deserialize_header(bfh("0000002091eb9d923896a104e916cdb3adf45846cefefe3bddb7cd65fcb9617c6433121c3a141ce635cbb1cd2b3a4fcdd0a3380517845ba41736c82a79cab535d31128066526f45bffff7f2001000000"), 6),
+        'P': deserialize_header(bfh("00000020327551f0f24d77a398eeab4d973e52d6861106328b1160fccca1f645629c16579690c2fe7c1a4450c74dc908fe94dd96c3b0637d51475e9e06a78e944a0c7fe28126f45bffff7f2002000000"), 7),
+        'Q': deserialize_header(bfh("000000203f4d1d6ff83ed902e6a47d86083a2ff0c3f2c198cc9f053744889f8254a47403148be228a4c3f2061bafe7efdfc4a8d5a94759464b9b5c619994d45dfcaf49e1a126f45bffff7f2002000000"), 8),
+        'R': deserialize_header(bfh("000000207d6f8f91f7da0234e9f652adacaf6b5c0ccaf8f541d2e8fb15314fed13d9b3b615681cb2d00ff889193f6a68a93f5096aeb2d84ca0af6185a462555822552221a626f45bffff7f2001000000"), 9),
+        'S': deserialize_header(bfh("00000020f42218b9d6f2c22778cbbaa32a57202cd391bd36258cf7351a4d900fdd3a05259dc087fc977b06c24a69c682d1afd1020e6dc1f087571ccec66310a786e1548fab26f45bffff7f2000000000"), 10),
+        'T': deserialize_header(bfh("00000020c73512b98180a28cb0d749f4cc65ed9d0774bd53f9fc8a0bfc425cfb9272c74c03b243756c25053253aeda309604363460a3911015929e68705bd89dff6fe064b026f45bffff7f2000000000"), 11),
+        'U': deserialize_header(bfh("000000202073a1026fbdbf990c7a7aed04794a6cf45bd86157a97c9a436e67813307a662d67cb902a7d807cee7676cb543feec3e053aa824d5dfb528d5b94f9760313d9db726f45bffff7f2001000000"), 12),
+        'G': deserialize_header(bfh("0000002091eb9d923896a104e916cdb3adf45846cefefe3bddb7cd65fcb9617c6433121c3a141ce635cbb1cd2b3a4fcdd0a3380517845ba41736c82a79cab535d31128066928f45bffff7f2001000000"), 6),
+        'H': deserialize_header(bfh("00000020be76ed9409623855440d8deae65478dea66ba765912a8e3114b6a33692c617799690c2fe7c1a4450c74dc908fe94dd96c3b0637d51475e9e06a78e944a0c7fe26a28f45bffff7f2000000000"), 7),
+        'I': deserialize_header(bfh("00000020ac3bbbb12271407615a1a64a0ec943394dcf998d991ccbc76989ab34c3bf8275148be228a4c3f2061bafe7efdfc4a8d5a94759464b9b5c619994d45dfcaf49e16a28f45bffff7f2000000000"), 8),
+        'J': deserialize_header(bfh("0000002023cd6c0c9578a20c915a6e0fbb2cb7e4e1a3b80ab01d1e33f4c62ea488a8c08a15681cb2d00ff889193f6a68a93f5096aeb2d84ca0af6185a462555822552221c928f45bffff7f2000000000"), 9),
+        'K': deserialize_header(bfh("0000002082cd28af2e31b11e62847b9028dae9065bae520bbcaf85fafd9959979e8e8ee69dc087fc977b06c24a69c682d1afd1020e6dc1f087571ccec66310a786e1548fca28f45bffff7f2000000000"), 10),
+        'L': deserialize_header(bfh("00000020fae9cab953e0a12143ada7b6bbd7e79cbf51f1110c478a5e9d3116b48292eae203b243756c25053253aeda309604363460a3911015929e68705bd89dff6fe064ca28f45bffff7f2000000000"), 11),
+        'M': deserialize_header(bfh("0000002023cd6c0c9578a20c915a6e0fbb2cb7e4e1a3b80ab01d1e33f4c62ea488a8c08a15681cb2d00ff889193f6a68a93f5096aeb2d84ca0af6185a4625558225522214229f45bffff7f2000000000"), 9),
+        'N': deserialize_header(bfh("000000205be2e5f93f918304c04151cd8743372a622dd13b77b3a1d7d3c1a07e168f70159dc087fc977b06c24a69c682d1afd1020e6dc1f087571ccec66310a786e1548f4329f45bffff7f2001000000"), 10),
+        'X': deserialize_header(bfh("0000002082ad0378dcfc67fcce1a1fa82bd6b5f0f32034b0328333e93fa905a335a4611c03b243756c25053253aeda309604363460a3911015929e68705bd89dff6fe0649b29f45bffff7f2001000000"), 11),
+        'Y': deserialize_header(bfh("00000020ea0e463b2e1a3b11e0c1ed55e1cf85023482ba4b3ec44a795fdd623fe4707d75d67cb902a7d807cee7676cb543feec3e053aa824d5dfb528d5b94f9760313d9d9b29f45bffff7f2004000000"), 12),
+        'Z': deserialize_header(bfh("00000020029dc00946fd09f1e8e6ab26f5c85691f1f93d1af73f36bc9712b37caa3359710f2596c29203f8a0f71ae94193092dc8f113be3dbee4579f1e649fa3d6dcc38c622ef45bffff7f2000000000"), 13),
     }
+    # tree of headers, rebuilt from the Bitcoin regtest genesis:
+    # TestBlockchain runs in regtest mode (setUpClass sets
+    # BitcoinRegtest), whose GENESIS is the Bitcoin regtest
+    # genesis since the regtest workflow runs bitcoind. The
+    # headers below are the old synthetic test headers with
+    # their prev_block_hash relinked onto that genesis
+    # (no PoW check runs in TESTNET mode).
     # tree of headers:
     #                                            - M <- N <- X <- Y <- Z
     #                                          /
@@ -201,7 +208,7 @@ class TestBlockchain(ElectrumTestCase):
         self.assertEqual(chain_u, chain_l.parent)
         self.assertEqual(hash_header(self.HEADERS['G']), chain_l._forkpoint_hash)
         self.assertEqual(hash_header(self.HEADERS['F']), chain_l._prev_hash)
-        self.assertEqual(self.data_dir / "forks" / "fork2_6_90791a08906278ce5c9581e0f8e54b729c54049f77d7397ae6a4d41229e2cb9a_836df46c91b3b9763f20d0066b48cba088b87b7481a0e17dc6b4cc6fbe6f975b", chain_l.path())
+        self.assertEqual(self.data_dir / "forks" / "fork2_6_1c1233647c61b9fc65cdb7dd3bfefece4658f4adb3cd16e904a19638929deb91_7917c69236a3b614318e2a9165a76ba6de7854e6ea8d0d445538620994ed76be", chain_l.path())
         self.assertEqual(4 * 80, os.stat(chain_l.path()).st_size)
 
         self._append_header(chain_l, self.HEADERS['K'])
@@ -213,7 +220,7 @@ class TestBlockchain(ElectrumTestCase):
         self.assertEqual(chain_l, chain_u.parent)
         self.assertEqual(hash_header(self.HEADERS['O']), chain_u._forkpoint_hash)
         self.assertEqual(hash_header(self.HEADERS['F']), chain_u._prev_hash)
-        self.assertEqual(self.data_dir / "forks" / "fork2_6_90791a08906278ce5c9581e0f8e54b729c54049f77d7397ae6a4d41229e2cb9a_a05a28a6464817d8b020a3016897b9a52239c1e7757fec9c32121854f1a0cc18", chain_u.path())
+        self.assertEqual(self.data_dir / "forks" / "fork2_6_1c1233647c61b9fc65cdb7dd3bfefece4658f4adb3cd16e904a19638929deb91_57169c6245f6a1ccfc60118b32061186d6523e974dabee98a3774df2f0517532", chain_u.path())
         self.assertEqual(4 * 80, os.stat(chain_u.path()).st_size)
         self.assertEqual(0, chain_l.forkpoint)
         self.assertEqual(None, chain_l.parent)
@@ -248,13 +255,13 @@ class TestBlockchain(ElectrumTestCase):
         self.assertEqual(chain_z, chain_l.parent)
         self.assertEqual(hash_header(self.HEADERS['J']), chain_l._forkpoint_hash)
         self.assertEqual(hash_header(self.HEADERS['I']), chain_l._prev_hash)
-        self.assertEqual(self.data_dir / "forks" / "fork2_9_9673e915a8b3372bce7d577136b2208e6da927caf2324cd238b46eb9f64fa6bf_59c49e1a21bd292585b92c93927ea65369fa6a0bc9b60c8f7c17c1ed9d53e0b9", chain_l.path())
+        self.assertEqual(self.data_dir / "forks" / "fork2_9_8ac0a888a42ec6f4331e1db00ab8a3e1e4b72cbb0f6e5a910ca278950c6ccd23_e68e8e9e975999fdfa85afbc0b52ae5b06e9da28907b84621eb1312eaf28cd82", chain_l.path())
         self.assertEqual(3 * 80, os.stat(chain_l.path()).st_size)
         self.assertEqual(6, chain_u.forkpoint)
         self.assertEqual(chain_z, chain_u.parent)
         self.assertEqual(hash_header(self.HEADERS['O']), chain_u._forkpoint_hash)
         self.assertEqual(hash_header(self.HEADERS['F']), chain_u._prev_hash)
-        self.assertEqual(self.data_dir / "forks" / "fork2_6_90791a08906278ce5c9581e0f8e54b729c54049f77d7397ae6a4d41229e2cb9a_a05a28a6464817d8b020a3016897b9a52239c1e7757fec9c32121854f1a0cc18", chain_u.path())
+        self.assertEqual(self.data_dir / "forks" / "fork2_6_1c1233647c61b9fc65cdb7dd3bfefece4658f4adb3cd16e904a19638929deb91_57169c6245f6a1ccfc60118b32061186d6523e974dabee98a3774df2f0517532", chain_u.path())
         self.assertEqual(7 * 80, os.stat(chain_u.path()).st_size)
         for b in (chain_u, chain_l, chain_z):
             self.assertTrue(all([b.can_connect(b.read_header(i), check_height=False) for i in range(b.height())]))
@@ -315,13 +322,13 @@ class TestBlockchain(ElectrumTestCase):
         self.assertEqual(chain_z, chain_l.parent)
         self.assertEqual(hash_header(self.HEADERS['J']), chain_l._forkpoint_hash)
         self.assertEqual(hash_header(self.HEADERS['I']), chain_l._prev_hash)
-        self.assertEqual(self.data_dir / "forks" / "fork2_9_9673e915a8b3372bce7d577136b2208e6da927caf2324cd238b46eb9f64fa6bf_59c49e1a21bd292585b92c93927ea65369fa6a0bc9b60c8f7c17c1ed9d53e0b9", chain_l.path())
+        self.assertEqual(self.data_dir / "forks" / "fork2_9_8ac0a888a42ec6f4331e1db00ab8a3e1e4b72cbb0f6e5a910ca278950c6ccd23_e68e8e9e975999fdfa85afbc0b52ae5b06e9da28907b84621eb1312eaf28cd82", chain_l.path())
         self.assertEqual(2 * 80, os.stat(chain_l.path()).st_size)
         self.assertEqual(6, chain_u.forkpoint)
         self.assertEqual(chain_z, chain_u.parent)
         self.assertEqual(hash_header(self.HEADERS['O']), chain_u._forkpoint_hash)
         self.assertEqual(hash_header(self.HEADERS['F']), chain_u._prev_hash)
-        self.assertEqual(self.data_dir / "forks" / "fork2_6_90791a08906278ce5c9581e0f8e54b729c54049f77d7397ae6a4d41229e2cb9a_a05a28a6464817d8b020a3016897b9a52239c1e7757fec9c32121854f1a0cc18", chain_u.path())
+        self.assertEqual(self.data_dir / "forks" / "fork2_6_1c1233647c61b9fc65cdb7dd3bfefece4658f4adb3cd16e904a19638929deb91_57169c6245f6a1ccfc60118b32061186d6523e974dabee98a3774df2f0517532", chain_u.path())
         self.assertEqual(5 * 80, os.stat(chain_u.path()).st_size)
 
         self.assertEqual(constants.net.GENESIS, chain_z.get_hash(0))
