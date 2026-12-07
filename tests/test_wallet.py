@@ -113,8 +113,8 @@ class TestWalletStorage(WalletTestCase):
 
     async def test_storage_imported_add_privkeys_persistence_test(self):
         text = ' '.join([
-            'p2wpkh:TAa25Tq4PdzhDKBoVaFaCdV3yxvLrRikQviNkuFQLeYopsVvNTV3',
-            'p2wpkh:L24GxnN7NNUAfCXA6hFzB1jt59fYAAiFZMcLaJ2ZSawGpM3uqhb1'
+            'p2wpkh:aGQHXD8Eo1yHz9pg3DCSQz2RvpZevWjeE8cdchswuciyLkyHwJW1',
+            'p2wpkh:aDiorGxUB8RNCsnuBy9ibipdxrxAJLk3BmQrHuHeaXHbr8CCjvaa'
         ])
         d = restore_wallet_from_text__for_unittest(text, path=self.wallet_path, config=self.config)
         wallet = d['wallet']  # type: Imported_Wallet
@@ -125,7 +125,7 @@ class TestWalletStorage(WalletTestCase):
         del wallet
         wallet = Daemon._load_wallet(self.wallet_path, password=None, config=self.config)
 
-        wallet.import_private_keys(['p2wpkh:KzuqaaLp9zYjVuj8vQtCwFdiZFreW3NJNBachgVS8S9XMgj5y78b'], password=None)
+        wallet.import_private_keys(['p2wpkh:aCaNU4wAxkVw3azt1gmwMxiUSy9GeDQ5zbP8RHkXGNVrPTqGSTdW'], password=None)
         self.assertEqual(3, len(wallet.get_receiving_addresses()))
         self.assertEqual(3, len(wallet.keystore.keypairs))
 
@@ -133,7 +133,7 @@ class TestWalletStorage(WalletTestCase):
         keypairs_before = dict(wallet.keystore.keypairs)
         good_addr, bad_keys = wallet.import_private_keys([
             'p2wsh:L1cgMEnShp73r9iCukoPE3MogLeueNYRD9JVsfT1zVHyPBR3KqBY',
-            'p2wsh-p2sh:KzuqaaLp9zYjVuj8vQtCwFdiZFreW3NJNBachgVS8S9XMgj5y78b',
+            'p2wsh-p2sh:aCaNU4wAxkVw3azt1gmwMxiUSy9GeDQ5zbP8RHkXGNVrPTqGSTdW',
         ], password=None)
         self.assertEqual([], good_addr)
         self.assertEqual(2, len(bad_keys))
@@ -155,7 +155,7 @@ class TestWalletStorage(WalletTestCase):
         wallet1 = d['wallet']  # type: Standard_Wallet
         # create payreq
         addr = wallet1.get_unused_address()
-        self.assertEqual("1NNkttn1YvVGdqBW4PR6zvc3Zx3H5owKRf", addr)
+        self.assertEqual("CdqeTw85RyToXy5vk8k2aSE5C5Fh2Vcu6g", addr)
         pr_key = wallet1.create_request(amount_sat=10000, message="msg", address=addr, exp_delay=86400)
         pr = wallet1.get_request(pr_key)
         self.assertIsNotNone(pr)
@@ -344,7 +344,7 @@ class TestCreateRestoreWallet(WalletTestCase):
         self.assertEqual(passphrase, wallet.keystore.get_passphrase(password))
         self.assertEqual(text, wallet.keystore.get_seed(password))
         self.assertEqual(encrypt_file, wallet.storage.is_encrypted())
-        self.assertEqual('ltc1q2ccr34wzep58d4239tl3x3734ttle92arvely7', wallet.get_receiving_addresses()[0])
+        self.assertEqual('lncr1q2ccr34wzep58d4239tl3x3734ttle92aqm52gj', wallet.get_receiving_addresses()[0])
 
     async def test_restore_wallet_from_text_no_storage(self):
         text = 'bitter grass shiver impose acquire brush forget axis eager alone wine silver'
@@ -357,14 +357,14 @@ class TestCreateRestoreWallet(WalletTestCase):
         wallet = d['wallet']  # type: Standard_Wallet
         self.assertEqual(None, wallet.storage)
         self.assertEqual(text, wallet.keystore.get_seed(None))
-        self.assertEqual('ltc1q3g5tmkmlvxryhh843v4dz026avatc0zz8xd49e', wallet.get_receiving_addresses()[0])
+        self.assertEqual('lncr1q3g5tmkmlvxryhh843v4dz026avatc0zzy3qqf4', wallet.get_receiving_addresses()[0])
 
     async def test_restore_wallet_from_text_xpub(self):
         text = 'zpub6nydoME6CFdJtMpzHW5BNoPz6i6XbeT9qfz72wsRqGdgGEYeivso6xjfw8cGcCyHwF7BNW4LDuHF35XrZsovBLWMF4qXSjmhTXYiHbWqGLt'
         d = restore_wallet_from_text__for_unittest(text, path=self.wallet_path, gap_limit=1, config=self.config)
         wallet = d['wallet']  # type: Standard_Wallet
         self.assertEqual(text, wallet.keystore.get_master_public_key())
-        self.assertEqual('ltc1q2ccr34wzep58d4239tl3x3734ttle92arvely7', wallet.get_receiving_addresses()[0])
+        self.assertEqual('lncr1q2ccr34wzep58d4239tl3x3734ttle92aqm52gj', wallet.get_receiving_addresses()[0])
 
     async def test_restore_wallet_from_text_xkey_that_is_also_a_valid_electrum_seed_by_chance(self):
         text = 'yprvAJBpuoF4FKpK92ofzQ7ge6VJMtorow3maAGPvPGj38ggr2xd1xCrC9ojUVEf9jhW5L9SPu6fU2U3o64cLrRQ83zaQGNa6YP3ajZS6hHNPXj'
@@ -378,40 +378,40 @@ class TestCreateRestoreWallet(WalletTestCase):
         d = restore_wallet_from_text__for_unittest(text, path=self.wallet_path, gap_limit=1, config=self.config)
         wallet = d['wallet']  # type: Standard_Wallet
         self.assertEqual(text, wallet.keystore.get_master_private_key(password=None))
-        self.assertEqual('ltc1q2ccr34wzep58d4239tl3x3734ttle92arvely7', wallet.get_receiving_addresses()[0])
+        self.assertEqual('lncr1q2ccr34wzep58d4239tl3x3734ttle92aqm52gj', wallet.get_receiving_addresses()[0])
 
     async def test_restore_wallet_from_text_addresses(self):
-        text = 'ltc1q2ccr34wzep58d4239tl3x3734ttle92arvely7 ltc1qnp78h78vp92pwdwq5xvh8eprlga5q8gu7xl7hg'
+        text = 'lncr1q2ccr34wzep58d4239tl3x3734ttle92aqm52gj lncr1qnp78h78vp92pwdwq5xvh8eprlga5q8gua3jtmy'
         d = restore_wallet_from_text__for_unittest(text, path=self.wallet_path, config=self.config)
         wallet = d['wallet']  # type: Imported_Wallet
-        self.assertEqual('ltc1q2ccr34wzep58d4239tl3x3734ttle92arvely7', wallet.get_receiving_addresses()[0])
+        self.assertEqual('lncr1q2ccr34wzep58d4239tl3x3734ttle92aqm52gj', wallet.get_receiving_addresses()[0])
         self.assertEqual(2, len(wallet.get_receiving_addresses()))
         # we don't know the script type of an imported address
-        self.assertEqual('address', wallet.get_txin_type('bc1qnp78h78vp92pwdwq5xvh8eprlga5q8gu66960c'))
+        self.assertEqual('address', wallet.get_txin_type('lncr1qnp78h78vp92pwdwq5xvh8eprlga5q8gua3jtmy'))
         # also test addr deletion
-        wallet.delete_address('ltc1qnp78h78vp92pwdwq5xvh8eprlga5q8gu7xl7hg')
+        wallet.delete_address('lncr1qnp78h78vp92pwdwq5xvh8eprlga5q8gua3jtmy')
         self.assertEqual(1, len(wallet.get_receiving_addresses()))
         # querying an address that is not is_mine
-        self.assertEqual('unknown', wallet.get_txin_type('bc1qnp78h78vp92pwdwq5xvh8eprlga5q8gu66960c'))
+        self.assertEqual('unknown', wallet.get_txin_type('lncr1qnp78h78vp92pwdwq5xvh8eprlga5q8gua3jtmy'))
 
     async def test_restore_wallet_from_text_privkeys(self):
-        text = 'p2wpkh:TAa25Tq4PdzhDKBoVaFaCdV3yxvLrRikQviNkuFQLeYopsVvNTV3 p2wpkh:T7tYQXfHmkSmS3A2eLCrPNHG21JrEFj9NZWbS6f71Z7SLEgRqD97'
+        text = 'p2wpkh:aGQHXD8Eo1yHz9pg3DCSQz2RvpZevWjeE8cdchswuciyLkyHwJW1 p2wpkh:aDiorGxUB8RNCsnuBy9ibipdxrxAJLk3BmQrHuHeaXHbr8CCjvaa'
         d = restore_wallet_from_text__for_unittest(text, path=self.wallet_path, config=self.config)
         wallet = d['wallet']  # type: Imported_Wallet
         addr0 = wallet.get_receiving_addresses()[0]
-        self.assertEqual('ltc1q2ccr34wzep58d4239tl3x3734ttle92arvely7', addr0)
-        self.assertEqual('p2wpkh:TAa25Tq4PdzhDKBoVaFaCdV3yxvLrRikQviNkuFQLeYopsVvNTV3',
+        self.assertEqual('lncr1q2ccr34wzep58d4239tl3x3734ttle92aqm52gj', addr0)
+        self.assertEqual('p2wpkh:aGQHXD8Eo1yHz9pg3DCSQz2RvpZevWjeE8cdchswuciyLkyHwJW1',
                          wallet.export_private_key(addr0, password=None))
         self.assertEqual(2, len(wallet.get_receiving_addresses()))
         # also test addr deletion
-        wallet.delete_address('ltc1qnp78h78vp92pwdwq5xvh8eprlga5q8gu7xl7hg')
+        wallet.delete_address('lncr1qnp78h78vp92pwdwq5xvh8eprlga5q8gua3jtmy')
         self.assertEqual(1, len(wallet.get_receiving_addresses()))
 
 
 class TestWalletPassword(WalletTestCase):
 
     async def test_update_password_of_imported_wallet(self):
-        wallet_str = '{"addr_history":{"LMK1a5LKLkLFCEKukwwTrGxPboNvZjDbcY":[],"LPRvUteVjy7MwDYro7o6XJ8SzhaYBJQhoM":[],"LZBc9EVXNXW1aGdrxodATNp9kYeCxufeWb":[]},"addresses":{"change":[],"receiving":["LMK1a5LKLkLFCEKukwwTrGxPboNvZjDbcY","LZBc9EVXNXW1aGdrxodATNp9kYeCxufeWb","LPRvUteVjy7MwDYro7o6XJ8SzhaYBJQhoM"]},"keystore":{"keypairs":{"0344b1588589958b0bcab03435061539e9bcf54677c104904044e4f8901f4ebdf5":"T8hVerMmMsVnq7mkXpEw4krEhXJ5BZNVv7mb4C7LoV8Ni8iywME1","0389508c13999d08ffae0f434a085f4185922d64765c0bff2f66e36ad7f745cc5f":"T96yXyhXKvujT4sMAPihoJJ2sXNTwDircc7WnT2qqXTdBs433uZ5","04575f52b82f159fa649d2a4c353eb7435f30206f0a6cb9674fbd659f45082c37d559ffd19bea9c0d3b7dcc07a7b79f4cffb76026d5d4dff35341efe99056e22d2":"6vHESf1YF8tPdqpGyEiNvibJPRZzKsB4ijYsywkUaz3SfUAnidY"},"type":"imported"},"pruned_txo":{},"seed_version":13,"stored_height":-1,"transactions":{},"tx_fees":{},"txi":{},"txo":{},"use_encryption":false,"verified_tx3":{},"wallet_type":"standard","winpos-qt":[100,100,840,405]}'
+        wallet_str = '{"addr_history":{"LMK1a5LKLkLFCEKukwwTrGxPboNvZjDbcY":[],"LPRvUteVjy7MwDYro7o6XJ8SzhaYBJQhoM":[],"LZBc9EVXNXW1aGdrxodATNp9kYeCxufeWb":[]},"addresses":{"change":[],"receiving":["LMK1a5LKLkLFCEKukwwTrGxPboNvZjDbcY","LZBc9EVXNXW1aGdrxodATNp9kYeCxufeWb","LPRvUteVjy7MwDYro7o6XJ8SzhaYBJQhoM"]},"keystore":{"keypairs":{"0344b1588589958b0bcab03435061539e9bcf54677c104904044e4f8901f4ebdf5":"aEXm6bewmFUPbxQd5TBoH7PceNwPFePPjKfquzjtNTJYE2J6YbhT","0389508c13999d08ffae0f434a085f4185922d64765c0bff2f66e36ad7f745cc5f":"aEwEyizhjJtLDuWDi2fa1eqQpP1n1JjkRp1meFfPQVdnhkdjnZ1q","04575f52b82f159fa649d2a4c353eb7435f30206f0a6cb9674fbd659f45082c37d559ffd19bea9c0d3b7dcc07a7b79f4cffb76026d5d4dff35341efe99056e22d2":"8XaxunZ59ZMG7Di8V4WLi7NULu8TXfd6VQx3h8mWJSN4MLdYnu3"},"type":"imported"},"pruned_txo":{},"seed_version":13,"stored_height":-1,"transactions":{},"tx_fees":{},"txi":{},"txo":{},"use_encryption":false,"verified_tx3":{},"wallet_type":"standard","winpos-qt":[100,100,840,405]}'
         storage = WalletStorage(self.wallet_path)
         db = WalletDB(wallet_str, storage=storage, upgrade=True)
         wallet = Wallet(db, config=self.config)
@@ -456,7 +456,7 @@ class TestWalletPassword(WalletTestCase):
         wallet.check_password("1234")
 
     async def test_update_password_with_app_restarts(self):
-        wallet_str = '{"addr_history":{"LMK1a5LKLkLFCEKukwwTrGxPboNvZjDbcY":[],"LPRvUteVjy7MwDYro7o6XJ8SzhaYBJQhoM":[],"LZBc9EVXNXW1aGdrxodATNp9kYeCxufeWb":[]},"addresses":{"change":[],"receiving":["LMK1a5LKLkLFCEKukwwTrGxPboNvZjDbcY","LZBc9EVXNXW1aGdrxodATNp9kYeCxufeWb","LPRvUteVjy7MwDYro7o6XJ8SzhaYBJQhoM"]},"keystore":{"keypairs":{"0344b1588589958b0bcab03435061539e9bcf54677c104904044e4f8901f4ebdf5":"T8hVerMmMsVnq7mkXpEw4krEhXJ5BZNVv7mb4C7LoV8Ni8iywME1","0389508c13999d08ffae0f434a085f4185922d64765c0bff2f66e36ad7f745cc5f":"T96yXyhXKvujT4sMAPihoJJ2sXNTwDircc7WnT2qqXTdBs433uZ5","04575f52b82f159fa649d2a4c353eb7435f30206f0a6cb9674fbd659f45082c37d559ffd19bea9c0d3b7dcc07a7b79f4cffb76026d5d4dff35341efe99056e22d2":"6vHESf1YF8tPdqpGyEiNvibJPRZzKsB4ijYsywkUaz3SfUAnidY"},"type":"imported"},"pruned_txo":{},"seed_version":13,"stored_height":-1,"transactions":{},"tx_fees":{},"txi":{},"txo":{},"use_encryption":false,"verified_tx3":{},"wallet_type":"standard","winpos-qt":[100,100,840,405]}'
+        wallet_str = '{"addr_history":{"LMK1a5LKLkLFCEKukwwTrGxPboNvZjDbcY":[],"LPRvUteVjy7MwDYro7o6XJ8SzhaYBJQhoM":[],"LZBc9EVXNXW1aGdrxodATNp9kYeCxufeWb":[]},"addresses":{"change":[],"receiving":["LMK1a5LKLkLFCEKukwwTrGxPboNvZjDbcY","LZBc9EVXNXW1aGdrxodATNp9kYeCxufeWb","LPRvUteVjy7MwDYro7o6XJ8SzhaYBJQhoM"]},"keystore":{"keypairs":{"0344b1588589958b0bcab03435061539e9bcf54677c104904044e4f8901f4ebdf5":"aEXm6bewmFUPbxQd5TBoH7PceNwPFePPjKfquzjtNTJYE2J6YbhT","0389508c13999d08ffae0f434a085f4185922d64765c0bff2f66e36ad7f745cc5f":"aEwEyizhjJtLDuWDi2fa1eqQpP1n1JjkRp1meFfPQVdnhkdjnZ1q","04575f52b82f159fa649d2a4c353eb7435f30206f0a6cb9674fbd659f45082c37d559ffd19bea9c0d3b7dcc07a7b79f4cffb76026d5d4dff35341efe99056e22d2":"8XaxunZ59ZMG7Di8V4WLi7NULu8TXfd6VQx3h8mWJSN4MLdYnu3"},"type":"imported"},"pruned_txo":{},"seed_version":13,"stored_height":-1,"transactions":{},"tx_fees":{},"txi":{},"txo":{},"use_encryption":false,"verified_tx3":{},"wallet_type":"standard","winpos-qt":[100,100,840,405]}'
         storage = WalletStorage(self.wallet_path)
         db = WalletDB(wallet_str, storage=storage, upgrade=True)
         wallet = Wallet(db, config=self.config)

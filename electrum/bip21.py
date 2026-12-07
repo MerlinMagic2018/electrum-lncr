@@ -11,7 +11,7 @@ from .bolt11 import decode_bolt11_invoice, BOLT11InvoiceException
 
 # note: when checking against these, use .lower() to support case-insensitivity
 BITCOIN_BIP21_URI_SCHEME = 'litecoin'
-LIGHTNING_URI_SCHEME = 'lightningltc'
+LIGHTNING_URI_SCHEME = 'lightning'  # BIP21 lightning URI scheme (the coin-specific 'lightningltc' name is only the bip21 query parameter below)
 
 # note: URI scheme handler registrations are duplicated all over the codebase:
 # - for Android:  contrib/android/bitcoin_intent.xml

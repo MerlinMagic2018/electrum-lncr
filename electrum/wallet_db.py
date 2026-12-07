@@ -1922,7 +1922,8 @@ class WalletDB(JsonDB):
             return None
         assert isinstance(tx_hash, str)
         tx = self.transactions.get(tx_hash)
-        if tx: tx._cached_txid = tx_hash
+        if tx and isinstance(tx, Transaction):
+            tx._cached_txid = tx_hash
         return tx
 
     @locked

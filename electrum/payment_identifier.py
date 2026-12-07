@@ -36,6 +36,22 @@ def maybe_extract_bech32_lightning_payment_identifier(data: str) -> Optional[str
     decoded_bech32 = bech32_decode(data, ignore_long_length=True)
     if not decoded_bech32.hrp or not decoded_bech32.data:
         return None
+    # LNCR on-chain bech32 addresses start with 'lncr1'/'tltc1', which also
+    # start with 'ln' -- they are not lightning identifiers. Only accept
+    # HRPs that are a valid bolt11 HRP ('ln' + BOLT11_HRP + optional amount)
+    # or 'lnurl'.
+    from . import constants
+    hrp = decoded_bech32.hrp
+    if hrp == 'lnurl':
+        return data
+    bolt11_hrps = [constants.net.BOLT11_HRP]
+    # also accept the testnet/mainnet BOLT11 HRPs of other networks, so that
+    # a foreign invoice is recognised (and then rejected by the decoder)
+    for net_cls in (constants.BitcoinMainnet, constants.BitcoinTestnet, constants.BitcoinRegtest):
+        if net_cls.BOLT11_HRP not in bolt11_hrps:
+            bolt11_hrps.append(net_cls.BOLT11_HRP)
+    if not any(hrp.startswith('ln' + bhrp) for bhrp in bolt11_hrps):
+        return None
     return data
 
 
@@ -261,7 +277,8 @@ class PaymentIdentifier(Logger):
             self.bip21 = out
             self._type = PaymentIdentifierType.BIP21
             # check optional lightning in bip21, set self.bolt11 if valid
-            bolt11 = out.get('lightning')
+            # the fork's bip21 query param is 'lightningltc' (see bip21.py)
+            bolt11 = out.get('lightning') or out.get('lightningltc')
             if bolt11:
                 try:
                     self.bolt11 = Invoice.from_bech32(bolt11)
