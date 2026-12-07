@@ -401,8 +401,10 @@ class KeystoreWizard(AbstractWizard):
             'xpub': data['master_key'],
             'label': data['label'],
             'soft_device_id': data['soft_device_id'],
-            'mweb_scan_secret': data['scan_secret'],
-            'mweb_spend_pubkey': data['spend_pubkey'],
+            # MWEB fields are optional: LNCR has no MWEB support, so the
+            # wizard data has no scan/spend secrets for hardware wallets.
+            'mweb_scan_secret': data.get('scan_secret'),
+            'mweb_spend_pubkey': data.get('spend_pubkey'),
         })
 
 

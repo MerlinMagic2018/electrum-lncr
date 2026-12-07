@@ -72,13 +72,13 @@ class TestBolt11(ElectrumTestCase):
         timestamp = 1615922274
         tests = [
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, tags=[('d', ''), ('9', 33282)]),
-             "lnlncr1ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsdqq9qypqszlrqsja5qz72clcrucw82wueqmwytm75rltdha0m6eznenw5ne5s43yrx6jel7cl3ag7jd2enh2m6gkreaae04mk3xe3a4qsj665sgsqp56cxj3"),
+             "lnlncr1ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsdqq9qypqszg7mvwypk9yetv46a8u224tttpprwkc553xs48aqv89cl04hgchrn5ajpue0un2q9j95740epyf4yv73avf7hrhjvasntw7sng54c3vcpgstdt7"),
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, amount=Decimal('0.001'), tags=[('d', '1 cup coffee'), ('x', 60), ('9', 0x28200)]),
-             "lnlncr1m1ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsdq5xysxxatsyp3k7enxv4jsxqzpu9qy9qsqm8pav348xf33k4f374w7dyfg47g0psm07weplark3dwuelqraf94v44w00d6e8zl2273qnt46cmrxpswu27ph9086jlt9ku6g26l2ysq2nwygl"),
+             "lnlncr1m1ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsdq5xysxxatsyp3k7enxv4jsxqzpu9qy9qsqqjj58kqk3awg62h47a67dmgpty0v6yemarajek3cz90gxhvstpg5mvmwnmpftwsf8s0zhdhpg839v9zp890kyksstu09e4w3mersf0gp23c2n0"),
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, amount=Decimal('1'), tags=[('h', longdescription), ('9', 0x28200)]),
              "lnlncr11ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygshp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qy9qsqt673yhcgztclvp63fcwvldeasl0f30urqjq925zsjjmwtfj9nz75jec93rgkfxw2jvg3zd8myc2y6z3av9tj2xflqds2gzv0fc0hywqq6y55cm"),
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, net=constants.BitcoinTestnet, tags=[('f', 'mk2QpYatsKicvFVuTAQLBryyccRXMUaGHP'), ('h', longdescription), ('9', 0x28200)]),
-             "lntltc1ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsfpp3x9et2e20v6pu37c5d9vax37wxq72un98hp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qy9qsq7u6hn609qj4p3jy5lcyw05js60geuyna47w3rrwwp37wpys6qyyqfc3mgdznh9p2anerr4quun0ugmg6cd3cat55ydctlm0rma08apcpu4593s"),
+             "lntltc1ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsfpp3x9et2e20v6pu37c5d9vax37wxq72un98hp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qy9qsqwzq273x6gc0xfy3p50r7uy5ppk5tvf34ndssdqpmhcv4q56x2zq564wyga03dmvmnjr4vka3vr33al8ftrn0zhg5083tzrsp2juvgwqqk6qk2w"),
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, amount=24, tags=[
                 ('r', [(unhexlify('029e03a901b85534ff1e92c43c74431f7ce72046060fcf7a95c37e148f78c77255'), unhexlify('0102030405060708'), 1, 20, 3),
                        (unhexlify('039e03a901b85534ff1e92c43c74431f7ce72046060fcf7a95c37e148f78c77255'), unhexlify('030405060708090a'), 2, 30, 4)]),
@@ -87,13 +87,13 @@ class TestBolt11(ElectrumTestCase):
                 ('9', 0x28200)]),
              "lnlncr241ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsr9yq20q82gphp2nflc7jtzrcazrra7wwgzxqc8u7754cdlpfrmccae92qgzqvzq2ps8pqqqqqqpqqqqq9qqqvpeuqafqxu92d8lr6fvg0r5gv0heeeqgcrqlnm6jhphu9y00rrhy4grqszsvpcgpy9qqqqqqgqqqqq7qqzqfpp3qjmp7lwpagxun9pygexvgpjdc4jdj85fhp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qy9qsq2xu35su93w8hw60q3084a36gkrw0ejvzlqnzzrcjxc0zgg7sudtyk5fz9598dx33zgl05ug7j7mfqq2qun7gdfyfemswe94vnt2fjvgpcx79dl"),
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, amount=24, tags=[('f', 'MLy36ApB4YZb2cBtTc1uYJhYsP2JkYokaf'), ('h', longdescription), ('9', 0x28200)]),
-             "lnlncr241ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsfppj3a24vwu6r8ejrss3axul8rxldph2q7z9hp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qy9qsqe6fk5zjqna9kawcps724sadya0wt29hprqj0gk5hccfdqrejgua4fnyk6vkgp3yq2rckmnt9zlgl6sfsr8ggj203rcnqvj9vfswp0qsql7vcsr"),
+             "lnlncr241ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsfppj3a24vwu6r8ejrss3axul8rxldph2q7z9hp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qy9qsqtr54u7cvadzgcu72q8ur9hmwzsvk0pm2tawwqgqtcf22dalleqzn89tcw7h9cpnlq3vlgysh8jdudtjrkw6q8x28xh8nhahftn9mwzcqs4qq87"),
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, amount=24, tags=[('f', 'lncr1qw508d6qejxtdg4y5r3zarvary0c5xw7ktv7qlf'), ('h', longdescription), ('9', 0x28200)]),
              "lnlncr241ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsfppqw508d6qejxtdg4y5r3zarvary0c5xw7khp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qy9qsqddcetn9xzuzselfaap345gkkzjqnrr3tafmzhguafyft2acp9z649e4eamtxc8fwfdgn7w9wwm7ytuku2e92nrjj582qraz0rrc56dgp54lwsh"),
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, amount=24, tags=[('f', 'lncr1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qxkup8v'), ('h', longdescription), ('9', 0x28200)]),
              "lnlncr241ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsfp4qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qhp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qy9qsqw684mrtjwgknawh8k9q2kv3cg20gk8t3rw5stzlpjzf42lf8qsu4y7yj0y9e4dcw8aah7l2ug5lp6pcl9t7sz5uvaurj7242mxwek6qqr7793d"),
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, amount=24, tags=[('n', PUBKEY), ('h', longdescription), ('9', 0x28200)]),
-             "lnlncr241ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsnp4q0n326hr8v9zprg8gsvezcch06gfaqqhde2aj730yg0durunfhv66hp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qy9qsq54jd8wj9g93ldja0jsy73gzsehc98r4lu5h6axpj5f5l365rquwr4wqg57dypyc7juvg6acf82j2lgnz0k6xgg8zkf4p7g0x2mw2hfgqx2q5tp"),
+             "lnlncr241ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygsnp4q0n326hr8v9zprg8gsvezcch06gfaqqhde2aj730yg0durunfhv66hp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qy9qsqdszld0rcsnvc7skdgf409tkrvwcr9jdvr5mknf4r93grwzlyrvts80k53jjqwluerha7ht5uthcjep5xluvycmyzqhz2dws07kactlsqsjljc7"),
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, amount=24, tags=[('h', longdescription), ('9', 2 + (1 << 9) + (1 << 15))]),
              "lnlncr241ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygshp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qypqsz9ynjls9u2p3mlhpc95tujhkk5j4chnhhkuqynsvpqscj94km4w0924unutp7qqkufe3q3u006csw3n7uakpuvyw2tsdxqknhdgd9czqqctweme"),
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, amount=24, tags=[('h', longdescription), ('9', 10 + (1 << 8) + (1 << 15))]),
@@ -101,7 +101,7 @@ class TestBolt11(ElectrumTestCase):
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, amount=24, tags=[('h', longdescription), ('9', 10 + (1 << 9) + (1 << 15))]),
              "lnlncr241ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygshp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qypqs2pyupekr77gke68al9ql89rzx9axuwfzv0lj3rklhn8hcjwyj7frru52ec2m4urj5ef4dasucesf597cheschcjw5v0hwegy22xweg5gp0v6rwe"),
             (BOLT11Addr(date=timestamp, paymenthash=RHASH, payment_secret=PAYMENT_SECRET, amount=24, tags=[('h', longdescription), ('9', 10 + (1 << 9) + (1 << 14))]),
-             "lnlncr241ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygshp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qrss24nardeu82wk7m6zlwa7r867dwf75wv2ccz3w3z24c3snm7m5qv5rdwph6dpnp7f5fsevzpxsfgjl9age6y2hjn3j7zq4kyyxwcpvjlqqzmm5tp"),
+             "lnlncr241ps9zprzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygshp58yjmdan79s6qqdhdzgynm4zwqd5d7xmw5fk98klysy043l2ahrqs9qrss2yxt6uc6657lzatzvnl79t980e7pfzar99wnaccphhskrng8hptaqzyd6jtzmw0jmwn00yk7z9jpgc367rxs0r0e04fa99rp3jvet3hcq6727nj"),
         ]
 
         # Roundtrip
@@ -194,13 +194,13 @@ class TestBolt11(ElectrumTestCase):
 
         # p2pkh/p2sh: the payload must be a hash160
         self.assertEqual('CGTta3M4t3yXu8uRgkKvaWd2d8DQvDPnpL', parse(17, bytes(20)))
-        self.assertEqual('31h1vYVSYuKP6AhS86fbRdMw9XHieotbST', parse(18, bytes(20)))
+        self.assertEqual('M7uAERuQW2AotfyLDyewFGcLUDtAYu9v5V', parse(18, bytes(20)))
         for nbytes in (0, 1, 19, 21, 32, 40):
             self.assertIsNone(parse(17, bytes(nbytes)))
             self.assertIsNone(parse(18, bytes(nbytes)))
         # segwit v0: the witness program must be 20 or 32 bytes
-        self.assertEqual('bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs', parse(0, bytes(20)))
-        self.assertEqual('bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8', parse(0, bytes(32)))
+        self.assertEqual('lncr1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqzjf9hv', parse(0, bytes(20)))
+        self.assertEqual('lncr1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq4e42q6', parse(0, bytes(32)))
         for nbytes in (0, 1, 19, 21, 40, 41):
             self.assertIsNone(parse(0, bytes(nbytes)))
         # segwit v1-v16: the witness program must be 2-40 bytes

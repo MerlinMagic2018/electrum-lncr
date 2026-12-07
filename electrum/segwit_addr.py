@@ -144,11 +144,11 @@ def decode_segwit_address(hrp: str, addr: Optional[str]) -> Tuple[Optional[int],
     if hrpgot != hrp:
         return (None, None)
     decoded = convertbits(data[1:], 5, 8, False)
-    if decoded is None or len(decoded) < 2 or len(decoded) > 66:
+    if decoded is None or len(decoded) < 2 or len(decoded) > 40:
         return (None, None)
     if data[0] > 16:
         return (None, None)
-    if data[0] == 0 and len(decoded) != 20 and len(decoded) != 32 and len(decoded) != 66:
+    if data[0] == 0 and len(decoded) != 20 and len(decoded) != 32:
         return (None, None)
     if encoding != (Encoding.BECH32 if data[0] in [0, 8, 9] else Encoding.BECH32M):
         return (None, None)

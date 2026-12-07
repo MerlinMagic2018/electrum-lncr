@@ -1178,7 +1178,7 @@ class WalletWizardTestCase(WizardTestCase):
 
         self.assertTrue(os.path.exists(wallet_path))
         wallet = Daemon._load_wallet(wallet_path, password=d['password'], config=self.config)
-        self.assertEqual("bc1q7ltf4aq95rj695fu5aaa5mx5m9p55xyr2fy6y0", wallet.get_receiving_addresses()[0])
+        self.assertEqual("lncr1q7ltf4aq95rj695fu5aaa5mx5m9p55xyrdzntsn", wallet.get_receiving_addresses()[0])
         self.assertTrue(wallet.has_password())
         self.assertTrue(wallet.has_storage_encryption())
 
@@ -1353,7 +1353,7 @@ class WalletWizardTestCase(WizardTestCase):
         d['multisig_cosigner_data']['6'].update({
             'master_key': 'ZprvAjWENdvYc1Ctvppxm4Z67U4EoiDy5VXKNvWmVAZshy7UjgKggu1UcAH7MqRqTaHVunuEPZ7o51wCrsZnJXPJtzHnAoxNmMLWFMHC7uvUN5P'})
         v = w.resolve_next(v.view, d)
-        self._set_password_and_check_address(v=v, w=w, recv_addr="bc1qtuzp7rectyjquax5c3p80eletswhp6cxslye749l47h4m9x92hzs6cmymy")
+        self._set_password_and_check_address(v=v, w=w, recv_addr="lncr1qtuzp7rectyjquax5c3p80eletswhp6cxslye749l47h4m9x92hzsykw7se")
 
     async def test_create_imported_wallet_from_addresses(self):
         w = self._wizard_for(wallet_type='imported')
@@ -1363,19 +1363,19 @@ class WalletWizardTestCase(WizardTestCase):
 
         d.update({
             'address_list':
-                '14gcRovpkCoGkCNBivQBvw7eso7eiNAbxG\n'
-                '35ZqQJcBQMZ1rsv8aSuJ2wkC7ohUCQMJbT\n'
-                'BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4\n'
-                'bc1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kt5nd6y\n'})
+                'CL9VzrGtdFmoeLGcQfj7WSjgVvL4Y4UZ7N\n'
+                'MBmyiC29MUQSfPC2gKtdrazbSWHvGqJCnU\n'
+                'LNCR1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KTV7QLF\n'
+                'lncr1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kvjkmj7\n'})
         v = w.resolve_next(v.view, d)
         wallet = self._set_password_and_check_address(v=v, w=w, recv_addr=None)
         self.assertEqual(
             set(wallet.get_receiving_addresses()),
             {
-                "14gcRovpkCoGkCNBivQBvw7eso7eiNAbxG",
-                "35ZqQJcBQMZ1rsv8aSuJ2wkC7ohUCQMJbT",
-                "BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4",  # TODO normalize to lowercase?
-                "bc1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kt5nd6y",
+                "CL9VzrGtdFmoeLGcQfj7WSjgVvL4Y4UZ7N",
+                "MBmyiC29MUQSfPC2gKtdrazbSWHvGqJCnU",
+                "LNCR1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KTV7QLF",  # TODO normalize to lowercase?
+                "lncr1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kvjkmj7",
             },
         )
 
@@ -1403,7 +1403,7 @@ class WalletWizardTestCase(WizardTestCase):
 
         d.update({
             'private_key_list':
-                'p2wpkh:TG2aN9SXHLznbWMr1U99EZzfsdVsYsq3BnptHvRf3wDrBQDemrTo\n'
+                'p2wpkh:aDHDEjNoWa4FPpyx12h7ekSZa3wXnYaCqZ71bGi78ReJQxV6QWZ9\n'
                 'p2pkh:aB4ZpJ4mXrxaduR54V9ZqWd7FULbTVCAyjQBZAshrXTHYjfjm9Eu\n'
                 'p2pkh:8XX7Yfe5b7zE9AD7L6zejrYF3zJQVyfqi728gofLww3Cefbm31f\n'})
         v = w.resolve_next(v.view, d)
@@ -1422,7 +1422,7 @@ class WalletWizardTestCase(WizardTestCase):
 
         d.update({
             'private_key_list':
-                'p2wpkh:TG2aN9SXHLznbWMr1U99EZzfsdVsYsq3BnptHvRf3wDrBQDemrTo\n'
+                'p2wpkh:aDHDEjNoWa4FPpyx12h7ekSZa3wXnYaCqZ71bGi78ReJQxV6QWZ9\n'
                 'p2wsh:aB4ZpJ4mXrxaduR54V9ZqWd7FULbTVCAyjQBZAshrXTHYjfjm9Eu\n'})
         v = w.resolve_next(v.view, d)
         with self.assertRaises(util.UserFacingException) as ctx:
