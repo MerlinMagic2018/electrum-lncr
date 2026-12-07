@@ -35,7 +35,12 @@ def libmwebd():
         except Exception as e:
             ex.append(e)
     _logger.error(f"failed to load mwebd. exceptions: {ex!r}")
-    os._exit(1)
+    # LNCR: raise instead of os._exit(1) (upstream fork behaviour). Killing
+    # the whole process is wrong here: libmwebd is not built or shipped for
+    # LNCR (no MWEB support), and a missing lib must surface as a catchable
+    # error (e.g. in commands.getinfo, which already catches Exception),
+    # not as a silent process exit that also kills the test suite.
+    raise RuntimeError(f"failed to load libmwebd: {ex!r}")
 
 class strgo(Structure):
     _fields_ = [('p', c_char_p), ('n', c_int)]
@@ -77,15 +82,18 @@ def stub(): return stubs()[0]
 def stub_async(): return stubs()[1]
 
 def create(tx, keystore, fee_estimator, *, dry_run = True, password = None):
-    # LNCR has no MWEB support: the LNCR node does not implement it, MWEB
-    # wallets cannot be created, and is_mweb_address() always returns False.
-    # For a transaction with no MWEB inputs there is nothing for the mwebd
-    # daemon to do, so return the transaction unchanged instead of starting
-    # the daemon. (Starting it needs the libmwebd native library; without
-    # it, libmwebd() calls os._exit(1), which used to kill the process --
-    # e.g. every payto, as the coinchooser calls create() unconditionally.)
-    if not any(getattr(txin, 'mweb_output_id', None) for txin in tx.inputs()):
+    # LNCR: the node does not support MWEB (see is_mweb_address in
+    # bitcoin.py, which always returns False here), so a transaction that
+    # spends no MWEB output and pays no MWEB address never needs the mwebd
+    # daemon. Return early: starting the daemon would call libmwebd(), which
+    # calls os._exit(1) when the native lib is missing (e.g. in CI, where
+    # libmwebd is not built), killing the whole process. The daemon would
+    # return the transaction unchanged with fee 0 for such a tx anyway.
+    if not any(getattr(txin, 'mweb_output_id', None) for txin in tx.inputs()) \
+            and not any(is_mweb_address(txout.address) for txout in tx.outputs()):
         return tx, 0
+    if keystore is None:
+        raise ValueError("mwebd.create: a keystore is required for MWEB transactions")
     scan_secret = spend_secret = bytes(32)
     if hasattr(keystore, 'scan_secret') and keystore.scan_secret:
         scan_secret = bytes.fromhex(keystore.scan_secret)

@@ -1463,18 +1463,15 @@ class Interface(Logger):
             timeout = self.network.get_network_timeout_seconds(NetworkTimeout.Urgent)
         if any(DummyAddress.is_dummy_address(txout.address) for txout in tx.outputs()):
             raise DummyAddressUsedInTxException("tried to broadcast tx with dummy address!")
-        # LNCR has no MWEB support: only route MWEB transactions through the
-        # mwebd daemon. Regular transactions go straight to the Electrum
-        # server, as in upstream Electrum. Without this, every broadcast
-        # calls mwebd.stub_async(), which starts libmwebd -- and when the
-        # native library is not installed, libmwebd() calls os._exit(1) and
-        # kills the daemon (e.g. every Lightning channel funding broadcast).
-        is_mweb_tx = (
-            any(getattr(txin, 'mweb_output_id', None) for txin in tx.inputs())
-            or any(bitcoin.is_mweb_address(txout.address) for txout in tx.outputs())
-        )
         try:
-            if is_mweb_tx:
+            # LNCR: the node has no MWEB support, so only a transaction that
+            # spends an MWEB output or pays an MWEB address goes through the
+            # mwebd daemon. Plain transactions use the standard server
+            # broadcast (upstream behaviour). Routing everything through
+            # mwebd would require libmwebd, which is not built in CI and
+            # not shipped for LNCR.
+            if any(getattr(txin, 'mweb_output_id', None) for txin in tx.inputs()) \
+                    or any(bitcoin.is_mweb_address(txout.address) for txout in tx.outputs()):
                 stub = mwebd.stub_async()
                 resp = await stub.Broadcast(BroadcastRequest(raw_tx=bfh(rawtx)))
                 tx._cached_txid = resp.txid

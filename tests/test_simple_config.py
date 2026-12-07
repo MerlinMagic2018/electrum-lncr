@@ -1,4 +1,5 @@
 import ast
+import json
 import sys
 import os
 import tempfile
@@ -109,8 +110,14 @@ class Test_SimpleConfig(ElectrumTestCase):
         contents = None
         with open(os.path.join(self.electrum_dir, "config"), "r") as f:
             contents = f.read()
-        result = ast.literal_eval(contents)
+        # the user config file is JSON (save_user_config uses json.dumps),
+        # so parse it as JSON: ast.literal_eval would choke on JSON booleans
+        # such as the "enabled": true of the default-enabled cupcake plugin.
+        result = json.loads(contents)
         result.pop('config_version', None)
+        # the cupcake plugin is enabled by default (SimpleConfig.__init__),
+        # so it is part of the saved user config; it is not a cmdline option.
+        result.pop('plugins', None)
         self.assertEqual({"something": "a"}, result)
 
     def test_configvars_set_and_get(self):

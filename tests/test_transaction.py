@@ -139,7 +139,7 @@ class TestTransaction(ElectrumTestCase):
         self.assertEqual('3140eb24b43386f35ba69e3875eb6c93130ac66201d01c58f598defc949a5c2a:0', tx.inputs()[0].prevout.to_str())
         self.assertEqual(1, len(tx.outputs()))
         self.assertEqual(bfh('76a914230ac37834073a42146f11ef8414ae929feaafc388ac'), tx.outputs()[0].scriptpubkey)
-        self.assertEqual('LNREont24PYd5kkxTKoxVNhbugLowNb7H8', tx.outputs()[0].address)
+        self.assertEqual('CKfB7cvFrnH6j5yDxw9ansFsKbBwiGh2dF', tx.outputs()[0].address)
         self.assertEqual(1000000, tx.outputs()[0].value)
 
         self.assertEqual(tx.serialize(), signed_blob)
@@ -155,10 +155,10 @@ class TestTransaction(ElectrumTestCase):
 
     def test_estimated_output_size(self):
         estimated_output_size = transaction.Transaction.estimated_output_size_for_address
-        self.assertEqual(estimated_output_size('LNuZh2Eeps3L114Lu4PVCxBR61UvrUKgze'), 34)
+        self.assertEqual(estimated_output_size('CL9VzrGtdFmoeLGcQfj7WSjgVvL4Y4UZ7N'), 34)
         self.assertEqual(estimated_output_size('MBmyiC29MUQSfPC2gKtdrazbSWHvGqJCnU'), 32)
-        self.assertEqual(estimated_output_size('ltc1q3g5tmkmlvxryhh843v4dz026avatc0zz8xd49e'), 31)
-        self.assertEqual(estimated_output_size('ltc1qnvks7gfdu72de8qv6q6rhkkzu70fqz4wpjzuxjf6aydsx7wxfwcqsmgvk5'), 43)
+        self.assertEqual(estimated_output_size('lncr1q3g5tmkmlvxryhh843v4dz026avatc0zzy3qqf4'), 31)
+        self.assertEqual(estimated_output_size('lncr1qnvks7gfdu72de8qv6q6rhkkzu70fqz4wpjzuxjf6aydsx7wxfwcqd3nx8v'), 43)
 
     def test_txin_short_id(self):
         prevout = TxOutpoint.from_str(
@@ -210,17 +210,17 @@ class TestTransaction(ElectrumTestCase):
 
         # bech32/bech32m native segwit
         # test vectors from BIP-0173/BIP-0350
-        self.assertEqual('ltc1qw508d6qejxtdg4y5r3zarvary0c5xw7kgmn4n9', addr_from_script('0014751e76e8199196d454941c45d1b3a323f1433bd6'))
-        self.assertEqual('ltc1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7k6hvnsv', addr_from_script('5128751e76e8199196d454941c45d1b3a323f1433bd6751e76e8199196d454941c45d1b3a323f1433bd6'))
-        self.assertEqual('ltc1sw50qh55pvk', addr_from_script('6002751e'))
-        self.assertEqual('ltc1zw508d6qejxtdg4y5r3zarvaryvc7v05v', addr_from_script('5210751e76e8199196d454941c45d1b3a323'))
-        self.assertEqual('ltc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqpj6zg2', addr_from_script('512079be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798'))
+        self.assertEqual('lncr1qw508d6qejxtdg4y5r3zarvary0c5xw7ktv7qlf', addr_from_script('0014751e76e8199196d454941c45d1b3a323f1433bd6'))
+        self.assertEqual('lncr1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kvjkmj7', addr_from_script('5128751e76e8199196d454941c45d1b3a323f1433bd6751e76e8199196d454941c45d1b3a323f1433bd6'))
+        self.assertEqual('lncr1sw50qlmtzze', addr_from_script('6002751e'))
+        self.assertEqual('lncr1zw508d6qejxtdg4y5r3zarvaryv627je4', addr_from_script('5210751e76e8199196d454941c45d1b3a323'))
+        self.assertEqual('lncr1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqucpgej', addr_from_script('512079be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798'))
         # almost but not quite
         self.assertEqual(None, addr_from_script('0013751e76e8199196d454941c45d1b3a323f1433b'))
 
         # base58 p2pkh
-        self.assertEqual('LNuZh2Eeps3L114Lu4PVCxBR61UvrUKgze', addr_from_script('76a91428662c67561b95c79d2257d2a93d9d151c977e9188ac'))
-        self.assertEqual('LVTnwCztciF3bcZpSqvJStuMSXrnCcRjNm', addr_from_script('76a914704f4b81cadb7bf7e68c08cd3657220f680f863c88ac'))
+        self.assertEqual('CL9VzrGtdFmoeLGcQfj7WSjgVvL4Y4UZ7N', addr_from_script('76a91428662c67561b95c79d2257d2a93d9d151c977e9188ac'))
+        self.assertEqual('CShjF338R6yXEwn5xTFvkPTcrShuw1bF4h', addr_from_script('76a914704f4b81cadb7bf7e68c08cd3657220f680f863c88ac'))
         # almost but not quite
         self.assertEqual(None, addr_from_script('76a9130000000000000000000000000000000000000088ac'))
 

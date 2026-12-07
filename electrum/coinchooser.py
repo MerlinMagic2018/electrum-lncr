@@ -24,7 +24,7 @@
 # SOFTWARE.
 from collections import defaultdict
 from math import ceil, floor, log10
-from typing import NamedTuple, List, Callable, Sequence, Dict, Tuple, Mapping, Type, TYPE_CHECKING
+from typing import NamedTuple, List, Callable, Sequence, Dict, Tuple, Mapping, Type, TYPE_CHECKING, Optional
 from decimal import Decimal
 
 from .bitcoin import sha256, COIN, is_address, is_mweb_address, opcodes
@@ -292,7 +292,10 @@ class CoinChooserBase(Logger):
             inputs: List[PartialTxInput],
             outputs: List[PartialTxOutput],
             change_addrs: Sequence[str],
-            keystore: KeyStore,
+            # Only used for MWEB transactions (passed to mwebd.create).
+            # Optional: LNCR has no MWEB support, so callers without a
+            # keystore (e.g. unit tests) may omit it.
+            keystore: Optional[KeyStore] = None,
             fee_estimator_vb: Callable[[int | float | Decimal], int],
             dust_threshold: int,
             BIP69_sort: bool = True,
