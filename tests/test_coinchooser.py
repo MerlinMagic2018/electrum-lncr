@@ -67,6 +67,7 @@ class TestCoinChooser(ElectrumTestCase):
             change_addrs=["lncr1q2089yvkkyw7yq7m6a7lxt45n35c587hkjmlr2y"],
             fee_estimator_vb=fee_estimator,
             dust_threshold=500,
+            keystore=None,  # no MWEB inputs in these dummy txs
         )
         # make_tx should add one additional input and a change output
         assert len(tx.outputs()) == 1, f"expected 1 output got {len(tx.outputs())}"
@@ -86,6 +87,7 @@ class TestCoinChooser(ElectrumTestCase):
             change_addrs=["lncr1q2089yvkkyw7yq7m6a7lxt45n35c587hkjmlr2y"],
             fee_estimator_vb=fee_estimator,
             dust_threshold=500,
+            keystore=None,  # no MWEB inputs in these dummy txs
         )
         # make_tx should not add an additional input, as single_txin is large enough
         assert len(tx.outputs()) == 1, f"expected 1 output got {len(tx.outputs())}"
@@ -105,6 +107,7 @@ class TestCoinChooser(ElectrumTestCase):
             change_addrs=[],
             fee_estimator_vb=fee_estimator,
             dust_threshold=500,
+            keystore=None,  # no MWEB inputs in these dummy txs
         )
         assert tx.get_fee() == 0, f"fee should be 0, is {tx.get_fee()}"
         assert len(tx.outputs()) == 2, f"expected 2 output got {len(tx.outputs())}"
