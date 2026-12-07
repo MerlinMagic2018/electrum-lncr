@@ -1,17 +1,17 @@
 #
 # xoshiro256.py
 #
-# Copyright © 2020 Foundation Devices, Inc.
+# Copyright (c) 2020 Foundation Devices, Inc.
 # Licensed under the "BSD-2-Clause Plus Patent License"
 #
 
 import sys
 try:
     import uhashlib as hashlib
-except:
+except Exception:
     try:
         import hashlib
-    except:
+    except Exception:
         sys.exit("ERROR: No hashlib or uhashlib implementation found (required for sha256)")
 
 from .utils import string_to_bytes, int_to_bytes
@@ -38,7 +38,7 @@ from .constants import MAX_UINT64
 # output to fill s.
 
 def rotl(x, k):
-	return ((x << k) | (x >> (64 - k))) & MAX_UINT64
+    return ((x << k) | (x >> (64 - k))) & MAX_UINT64
 
 JUMP = [ 0x180ec6d33cfd0aba, 0xd5a61266f0c9392c, 0xa9582618e03fc9aa, 0x39abdc4529b1661c ]
 LONG_JUMP = [ 0x76e15d3efefdcbbf, 0xc5004e441c522fb3, 0x77710069854ee241, 0x39109bb02acbe635 ]
@@ -46,7 +46,7 @@ LONG_JUMP = [ 0x76e15d3efefdcbbf, 0xc5004e441c522fb3, 0x77710069854ee241, 0x3910
 class Xoshiro256:
     def __init__(self, arr = None):
         self.s = [0] * 4
-        if arr != None:
+        if arr is not None:
             self.s[0] = arr[0]
             self.s[1] = arr[1]
             self.s[2] = arr[2]
@@ -127,7 +127,7 @@ class Xoshiro256:
         return result
 
     def jump(self):
-        global JUMP
+
 
         s0 = 0
         s1 = 0
@@ -148,7 +148,7 @@ class Xoshiro256:
         self.s[3] = s3
 
     def long_jump(self):
-        global LONG_JUMP
+
 
         s0 = 0
         s1 = 0

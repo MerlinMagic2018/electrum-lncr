@@ -1,7 +1,7 @@
 #
 # ur.py
 #
-# Copyright © 2020 Foundation Devices, Inc.
+# Copyright (c) 2020 Foundation Devices, Inc.
 # Licensed under the "BSD-2-Clause Plus Patent License"
 #
 
@@ -20,7 +20,6 @@ class UR:
         self.cbor = cbor
 
     def __eq__(self, obj):
-        if obj == None:
+        if obj is None:
             return False
         return self.type == obj.type and self.cbor == obj.cbor
-    

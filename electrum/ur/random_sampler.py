@@ -1,7 +1,7 @@
 #
 # random_sampler.py
 #
-# Copyright © 2020 Foundation Devices, Inc.
+# Copyright (c) 2020 Foundation Devices, Inc.
 # Licensed under the "BSD-2-Clause Plus Patent License"
 #
 
