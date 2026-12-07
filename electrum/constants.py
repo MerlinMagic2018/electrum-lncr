@@ -56,9 +56,9 @@ def create_fallback_node_list(fallback_nodes_dict: dict[str, dict]) -> List[LNPe
     return fallback_nodes
 
 
-GIT_REPO_URL = "https://github.com/ltc-electrum/electrum-ltc"
-GIT_REPO_ISSUES_URL = "https://github.com/ltc-electrum/electrum-ltc/issues"
-RELEASE_NOTES_URL = "https://raw.githubusercontent.com/ltc-electrum/electrum-ltc/refs/heads/master/RELEASE-NOTES"
+GIT_REPO_URL = "https://github.com/MerlinMagic2018/electrum-ltc"
+GIT_REPO_ISSUES_URL = "https://github.com/MerlinMagic2018/electrum-ltc/issues"
+RELEASE_NOTES_URL = "https://raw.githubusercontent.com/MerlinMagic2018/electrum-ltc/refs/heads/mweb/RELEASE-NOTES"
 BIP39_WALLET_FORMATS = read_json('bip39_wallet_formats.json')
 
 
@@ -148,15 +148,15 @@ class BitcoinMainnet(AbstractNet):
 
     NET_NAME = "mainnet"
     TESTNET = False
-    WIF_PREFIX = 0x80
-    ADDRTYPE_P2PKH = 48
+    WIF_PREFIX = 0xb0  # 176, LNCR
+    ADDRTYPE_P2PKH = 28  # LNCR C addresses
     ADDRTYPE_P2SH = 50
-    SEGWIT_HRP = "ltc"
-    MWEB_HRP = "ltcmweb"
+    SEGWIT_HRP = "lncr"
+    MWEB_HRP = "lncrmweb"  # placeholder: LNCR node has no MWEB support
     BOLT11_HRP = SEGWIT_HRP
-    GENESIS = "12a765e31ffd4059bada1e25190f6e98c99d9714d334efa41a195a7e7e04bfe2"
+    GENESIS = "35f373b6fed4342ef20327917f756dc5fe76b4f2c111ac0a1c52ba408764709b"  # LNCR genesis, 12 Sep 2023
     DEFAULT_PORTS = {'t': '50001', 's': '50002'}
-    BLOCK_HEIGHT_FIRST_LIGHTNING_CHANNELS = 497000
+    BLOCK_HEIGHT_FIRST_LIGHTNING_CHANNELS = 0  # no LN history on LNCR
 
     XPRV_HEADERS = {
         'standard':    0x0488ade4,  # xprv
@@ -177,12 +177,9 @@ class BitcoinMainnet(AbstractNet):
         'mweb':        0x03a3fdc2,  # mpub
     }
     XPUB_HEADERS_INV = inv_dict(XPUB_HEADERS)
-    BIP44_COIN_TYPE = 2
+    BIP44_COIN_TYPE = 192  # LNCR
     LN_REALM_BYTE = 0
-    LN_DNS_SEEDS = [
-        'ltc.nodes.lightning.directory.',
-        # TODO(loshy): replace with valid ln dns seeder
-    ]
+    LN_DNS_SEEDS = []  # no LN DNS seeds for LNCR
 
     @classmethod
     def datadir_subdir(cls):
